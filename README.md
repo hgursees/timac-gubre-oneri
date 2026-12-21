@@ -3,7 +3,7 @@
 Toprak analizi sonuçlarına ve seçilen ürüne göre karar destek amaçlı gübreleme programı öneren web uygulaması.
 
 ## Canlı Uygulama
-- https://hgrss1907.github.io/timac-gubre-oneri/
+https://hgrss1907.github.io/timac-gubre-oneri/
 
 ## Özellikler
 - 5 satırlı sade ilk seçim ekranı (Çiftçi Adı, Ürün Adı, İl/İlçe/Bölge, Toplam Alan, Sulama Tipi)
