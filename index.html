@@ -33,6 +33,11 @@ main{max-width:960px;margin:0 auto;padding:14px}
 input,select,textarea{font-family:inherit}
 .tbl input,.tbl select,.fld input,.fld select{width:100%;border:1px solid var(--br);border-radius:6px;padding:9px 10px;font-size:.94rem;min-height:41px;background:#fff;color:var(--tx)}
 input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(--b)}
+.sel-wrap{display:flex;gap:6px;align-items:center}
+.sel-wrap select{flex:1;min-width:0}
+.ico-btn{flex:0 0 41px;height:41px;border:1px solid var(--br);border-radius:6px;background:#f4f8f5;color:var(--bd);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ico-btn:hover,.ico-btn.on{background:var(--bs);border-color:var(--b)}
+.srch-box{margin-top:6px}
 .g1{display:grid;gap:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ga{display:grid;grid-template-columns:1fr 135px;gap:8px}
 .onote{margin-top:8px;padding:8px;background:#f7faf8;border:1px dashed var(--br);border-radius:6px}
 .onote label{display:block;font-size:.76rem;color:var(--mu);font-weight:600;margin-bottom:3px}
@@ -50,7 +55,7 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
 .kpi{background:#f7faf8;border:1px solid var(--ln);border-radius:8px;padding:9px 11px}
 .kl{font-size:.71rem;color:var(--mu);text-transform:uppercase}.kv{font-size:.98rem;font-weight:700;color:var(--bd);margin-top:2px}
 .bars{display:grid;gap:8px}
-.brow{display:grid;grid-template-columns:138px 1fr 112px;gap:8px;align-items:center;font-size:.82rem}
+.brow{display:grid;grid-template-columns:138px 1fr 140px;gap:8px;align-items:center;font-size:.82rem}
 .trk{height:10px;background:#e4ece7;border-radius:999px;overflow:hidden}.fil{height:100%;border-radius:999px}
 .al{padding:9px 11px;border-radius:8px;font-size:.85rem;border-left:4px solid var(--wn);background:var(--wb);color:#5c3800;margin-bottom:6px}
 .al.dg{border-left-color:var(--dg);background:var(--db);color:#751714}.al.ok{border-left-color:var(--ok);background:var(--ob);color:#144d2a}
@@ -70,7 +75,7 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
 .hi2{border:1px solid var(--ln);border-radius:8px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;background:#fafcfa}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#11261a;color:#fff;padding:9px 15px;border-radius:8px;font-size:.84rem;z-index:200}
 .phead,.sig{display:none}
-@media(max-width:640px){.tbl th{width:38%;font-size:.8rem;padding:8px}.g2,.ga{grid-template-columns:1fr}.brow{grid-template-columns:102px 1fr 82px;font-size:.75rem}.st{font-size:.73rem;padding:7px 4px}}
+@media(max-width:640px){.tbl th{width:38%;font-size:.8rem;padding:8px}.g2,.ga{grid-template-columns:1fr}.brow{grid-template-columns:102px 1fr 104px;font-size:.75rem}.st{font-size:.73rem;padding:7px 4px}}
 @media print{body{background:#fff}header,.steps,.np,.mb,.toast{display:none!important}main{max-width:100%;padding:0}.card,.pc{box-shadow:none;border-color:#888;break-inside:avoid}.phead{display:block!important;border-bottom:2px solid var(--b);padding-bottom:6px;margin-bottom:10px}.sig{display:grid!important;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}.sig div{border-top:1px solid #333;padding-top:5px;text-align:center;font-size:.8rem}}
 </style>
 </head>
@@ -102,9 +107,18 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
         <tr>
           <th><label for="fUrun">ÜRÜN ADI:</label></th>
           <td>
-            <select id="fUrun" onchange="onCropChange()">
-              <option value="">— Ürün seçiniz —</option>
-            </select>
+            <div class="sel-wrap">
+              <select id="fUrun" onchange="onCropChange()">
+                <option value="">— Ürün seçiniz —</option>
+              </select>
+              <button type="button" id="btnCropSrch" class="ico-btn" title="Bitki adıyla ara" aria-label="Bitki adıyla ara" onclick="toggleCropSearch()">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+              </button>
+            </div>
+            <div id="cropSrchWrap" class="srch-box hid">
+              <input id="fUrunAra" type="search" placeholder="Bitki adı yazın (örn: mısır, erik, kiraz, pamuk)..." autocomplete="off" oninput="filterCrops(this.value)">
+              <div id="cropSrchInfo" class="hint"></div>
+            </div>
             <div id="orchBox" class="onote hid">
               <div class="g2">
                 <div><label for="fAgac">Toplam Ağaç Sayısı</label><input id="fAgac" type="number" min="1" step="1" placeholder="Örn: 250"></div>
@@ -144,11 +158,13 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
           <td>
             <select id="fSulama">
               <option value="">— Sulama tipi seçiniz —</option>
-              <option value="Kuru Tarım (Sulanmıyor)">Kuru Tarım (Sulanmıyor)</option>
-              <option value="Damla Sulama">Damla Sulama</option>
-              <option value="Yağmurlama">Yağmurlama</option>
-              <option value="Salma / Karık Sulama">Salma / Karık Sulama</option>
-              <option value="Pivot / Lineer">Pivot / Lineer</option>
+              <option value="Kuru Tarım (Sulanmıyor / Kıraç)">Kuru Tarım (Sulanmıyor / Kıraç)</option>
+              <option value="Damla Sulama (Damlama / Fertigasyon)">Damla Sulama (Damlama / Fertigasyon)</option>
+              <option value="Toprak Altı Damla Sulama (Subsurface / Gömülü Damla)">Toprak Altı Damla Sulama (Subsurface / Gömülü Damla)</option>
+              <option value="Yağmurlama (Spring / Sprink)">Yağmurlama (Spring / Sprink)</option>
+              <option value="Mini Spring (Mikro Yağmurlama / Ağaç Altı)">Mini Spring (Mikro Yağmurlama / Ağaç Altı)</option>
+              <option value="Salma / Karık Sulama (Tava / Vahşi Sulama)">Salma / Karık Sulama (Tava / Vahşi Sulama)</option>
+              <option value="Pivot / Lineer (Center Pivot / Hareketli Yağmurlama)">Pivot / Lineer (Center Pivot / Hareketli Yağmurlama)</option>
             </select>
           </td>
         </tr>
@@ -163,11 +179,38 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
   <section id="step2" class="card hid">
     <h2>Toprak Analizi Değerleri</h2>
     <div id="strip" class="strip"></div>
-    <p class="hint">Raporunuzdaki değerleri giriniz; boş bırakılan alanlar için tahmin yürütülmez ve “Girilmedi” olarak işaretlenir.</p>
+    <p class="hint">Raporunuzdaki değerleri giriniz. Toprak analizi hiç girilmezse, seçilen il / ilçe / bölgenin yaklaşık toprak profiline göre program oluşturulur.</p>
 
     <div class="dt">Temel Özellikler</div>
     <div class="sg">
-      <div class="fld"><label for="sBunye">Toprak Bünyesi</label><select id="sBunye"><option value="">— Seçilmedi —</option><option>Kumlu</option><option>Tınlı</option><option>Killi-Tınlı</option><option>Killi</option></select></div>
+      <div class="fld">
+        <label for="sBunye">Toprak Tipi / Bünyesi</label>
+        <select id="sBunye">
+          <option value="">— Seçilmedi (Bölgeye göre) —</option>
+          <optgroup label="Bünye (Tekstür) Sınıfları">
+            <option value="Kumlu">Kumlu (Hafif — su/besin çabuk yıkanır)</option>
+            <option value="Kumlu-Tınlı">Kumlu-Tınlı (Orta-hafif — geçirgen, erken ısınır)</option>
+            <option value="Tınlı">Tınlı (Orta — en dengeli tarım toprağı)</option>
+            <option value="Siltli / Milli">Siltli / Milli (İnce dokulu — kaymak bağlayabilir)</option>
+            <option value="Killi-Tınlı">Killi-Tınlı (Orta-ağır — besin tutumu yüksek)</option>
+            <option value="Killi">Killi (Ağır — zor işlenir, su göllenebilir)</option>
+            <option value="Taşlı / Çakıllı">Taşlı / Çakıllı (Sığ, geçirgen — su tutma düşük)</option>
+          </optgroup>
+          <optgroup label="Türkiye Bölgesel Toprak Tipleri">
+            <option value="Alüvyal">Alüvyal (Ova/dere birikimi — derin, çok verimli)</option>
+            <option value="Kırmızı Akdeniz / Terra Rossa">Kırmızı Akdeniz / Terra Rossa (Kireçtaşı üzeri — demirli, kireçli)</option>
+            <option value="Kahverengi Bozkır">Kahverengi Bozkır (İç/Güneydoğu — kireçli, OM düşük)</option>
+            <option value="Vertisol / Kara Kepir">Vertisol / Kara Kepir (Taş doğuran — çok killi, kurakta çatlar)</option>
+            <option value="Rendzina">Rendzina (Killi-kireçli/marnlı — çakıllı, yüksek kireç)</option>
+            <option value="Asit Orman / Podzolik">Asit Orman / Podzolik (Karadeniz — yıkanmış, düşük pH)</option>
+            <option value="Volkanik / Kumlu-Tüflü">Volkanik / Kumlu-Tüflü (Çok geçirgen, kireç/OM fakir)</option>
+            <option value="Çernezyom">Çernezyom (Kara toprak — organik maddesi zengin)</option>
+            <option value="Kolüvyal">Kolüvyal (Yamaç eteği — derin, bağ-bahçeye uygun)</option>
+            <option value="Çorak / Tuzlu-Alkali">Çorak / Tuzlu-Alkali (Yüksek EC/tuz — drenaj zayıf)</option>
+            <option value="Organik / Turba">Organik / Turba (Bataklık/havza — çok yüksek OM)</option>
+          </optgroup>
+        </select>
+      </div>
       <div class="fld"><label for="sPh">pH <span id="b_ph" class="b b-em">Girilmedi</span></label><input id="sPh" type="number" step="0.01" min="3" max="11" placeholder="Örn: 7.4" oninput="badge('ph')"></div>
       <div class="fld"><label for="sEc">EC / Tuzluluk (dS/m) <span id="b_ec" class="b b-em">Girilmedi</span></label><input id="sEc" type="number" step="0.01" min="0" max="20" placeholder="Örn: 0.6" oninput="badge('ec')"></div>
       <div class="fld"><label for="sKirec">Kireç / CaCO₃ (%) <span id="b_kirec" class="b b-em">Girilmedi</span></label><input id="sKirec" type="number" step="0.1" min="0" max="100" placeholder="Örn: 8.5" oninput="badge('kirec')"></div>
@@ -271,6 +314,7 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
 
 <script src="iller.js"></script>
 <script src="bitkiler.js"></script>
+<script src="bolge_toprak.js"></script>
 <script src="urunler.js"></script>
 <script>
 const FALLBACK_CROPS={
@@ -291,28 +335,49 @@ let CROPS={},PROV={},CAT=loadCat(),LAST=null,tt=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const num=id=>{const v=$(id).value.trim().replace(",",".");return v===""||isNaN(+v)?null:+v};
+const normTr=s=>String(s||"").toLocaleLowerCase("tr-TR").replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c");
 function loadCat(){try{const r=localStorage.getItem("timac_cat_v4");const d=r?JSON.parse(r):null;return Array.isArray(d)&&d.length?d:DEF_CAT.map(x=>({...x}))}catch(e){return DEF_CAT.map(x=>({...x}))}}
 function loadHist(){try{const d=JSON.parse(localStorage.getItem("timac_hist_v1")||"[]");return Array.isArray(d)?d:[]}catch(e){return[]}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hid");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("hid"),2400)}
 
-function initCrops(){
+function initCrops(q){
   const src=(typeof window.TURKIYE_BITKILERI==="object"&&window.TURKIYE_BITKILERI)?window.TURKIYE_BITKILERI:FALLBACK_CROPS;
-  const sel=$("fUrun");
-  sel.innerHTML='<option value="">— Ürün seçiniz —</option>';
-  CROPS={};
+  const sel=$("fUrun"),prev=sel.value,nq=normTr((q||"").trim());
+  sel.innerHTML="";
+  const def=document.createElement("option");
+  def.value="";
+  sel.appendChild(def);
+  let cnt=0,lastId="";
   Object.keys(src).forEach(kat=>{
+    const items=src[kat].filter(it=>{
+      CROPS[it.id]=it;
+      return !nq||normTr(it.n).includes(nq)||normTr(kat).includes(nq);
+    });
+    if(!items.length)return;
     const og=document.createElement("optgroup");
     og.label=kat;
-    src[kat].forEach(item=>{
-      CROPS[item.id]=item;
+    items.forEach(item=>{
       const o=document.createElement("option");
-      o.value=item.id;
-      o.textContent=item.n;
-      og.appendChild(o);
+      o.value=item.id;o.textContent=item.n;
+      og.appendChild(o);cnt++;lastId=item.id;
     });
     sel.appendChild(og);
   });
+  def.textContent=nq?(cnt?`— ${cnt} ürün bulundu (seçiniz) —`:"— Eşleşen ürün yok —"):"— Ürün seçiniz —";
+  if(nq&&cnt===1){sel.value=lastId;onCropChange();}
+  else if(prev&&sel.querySelector(`option[value="${prev}"]`)){sel.value=prev;}
+  else{sel.value="";onCropChange();}
+  if($("cropSrchInfo"))$("cropSrchInfo").textContent=nq?(cnt?`${cnt} ürün listelendi.`:"Eşleşen ürün bulunamadı."):"";
 }
+function toggleCropSearch(){
+  const w=$("cropSrchWrap"),b=$("btnCropSrch"),inp=$("fUrunAra");
+  const open=w.classList.toggle("hid")===false;
+  b.classList.toggle("on",open);
+  if(open){inp.focus();}
+  else{inp.value="";initCrops("");}
+}
+function filterCrops(val){initCrops(val)}
+
 function initProvs(){
   if(typeof ILLER_RAW==="string"&&ILLER_RAW.trim()){
     ILLER_RAW.split("|").forEach(p=>{const i=p.indexOf(":");if(i>0)PROV[p.slice(0,i)]=p.slice(i+1).split(",")});
@@ -387,12 +452,31 @@ function clearSoil(){
 function generateReport(){
   if(!valStep1())return;
   if(!CAT.length){toast("urunler.js yüklenmemiş!");return}
-  const f=getForm(),s=getSoil(),c=CROPS[f.urun],m=c.t==="meyve",isDrip=f.sulama==="Damla Sulama";
+  const f=getForm(),rawSoil=getSoil(),c=CROPS[f.urun],m=c.t==="meyve";
+  const isDrip=f.sulama.indexOf("Damla")!==-1;
 
-  const highPh=s.ph!==null&&(c.acid?s.ph>6.0:s.ph>7.5);
-  const lowPh=s.ph!==null&&(c.acid?s.ph<4.2:s.ph<6.0);
-  const highLime=s.kirec!==null&&s.kirec>15;
-  const lowOm=s.om!==null&&s.om<2,saline=s.ec!==null&&s.ec>1.2;
+  // Sayısal toprak analizi hiç girilmediyse bölge profiline geç
+  const hasAnyLab=Object.keys(SOIL_META).some(k=>rawSoil[k]!==null);
+  let s=Object.assign({},rawSoil),estInfo=null;
+  if(!hasAnyLab&&window.BOLGE_TOPRAK&&typeof window.BOLGE_TOPRAK.bul==="function"){
+    const reg=window.BOLGE_TOPRAK.bul(f.il,f.ilce,f.bolge);
+    Object.keys(SOIL_META).forEach(k=>{if(reg[k]!==undefined)s[k]=reg[k]});
+    if(!s.bunye)s.bunye=reg.bunye;
+    estInfo=reg;
+  }
+
+  const bt=s.bunye||"";
+  const sandy=/Kumlu|Taşlı|Volkanik/i.test(bt);
+  const heavy=/Killi|Vertisol|Siltli/i.test(bt);
+  const soilAcid=/Asit Orman/i.test(bt);
+  const soilSaline=/Çorak/i.test(bt);
+  const soilLime=/Rendzina|Terra Rossa|Bozkır/i.test(bt);
+
+  const highPh=(s.ph!==null&&(c.acid?s.ph>6.0:s.ph>7.5))||(s.ph===null&&soilLime);
+  const lowPh=(s.ph!==null&&(c.acid?s.ph<4.2:s.ph<6.0))||(s.ph===null&&soilAcid);
+  const highLime=(s.kirec!==null&&s.kirec>15)||(s.kirec===null&&/Rendzina|Bozkır/i.test(bt));
+  const lowOm=s.om!==null&&s.om<2;
+  const saline=(s.ec!==null&&s.ec>1.2)||soilSaline;
   const lowN=s.n!==null&&s.n<0.09,highN=s.n!==null&&s.n>0.17;
   const lowP=s.p!==null&&s.p<5,highP=s.p!==null&&s.p>10;
   const lowK=s.k!==null&&s.k<35,highK=s.k!==null&&s.k>55;
@@ -404,17 +488,21 @@ function generateReport(){
   const needS=(highPh||highLime||c.acid)?1.6:0.7;
 
   const alerts=[],addA=(t,cls)=>alerts.push({t,cls});
-  if(highPh)addA(c.acid?`pH (${s.ph}) ${c.n} için yüksek (asidik pH 4.5–5.5 idealdir): kükürtlü (SO₃) ve demir destekli besleme önceliklendirildi.`:`pH (${s.ph}) alkali düzeyde: fosfor, demir, çinko ve bor alımında kilitlenme riski görülebilir.`,"dg");
-  if(lowPh)addA(`pH (${s.ph}) asidik düzeyde: kalsiyum (CaO) ve toprak düzenleme desteği planlandı.`,"dg");
-  if(highLime)addA(`Kireç (%${s.kirec}) yüksek: fosfor fiksasyonuna karşı MPPA DUO / kükürt (SO₃) destekli ürünler puanlandı.`,"dg");
-  if(s.ec!==null&&s.ec>2)addA(`EC (${s.ec} dS/m) yüksek tuzluluk işaret ediyor: bölünmüş uygulama ve düşük tuz yükü gerekir.`,"dg");
+  if(estInfo){
+    addA(`Toprak analizi girilmediği için ${estInfo.kaynak} yaklaşık toprak profili (${s.bunye}) esas alınarak program oluşturuldu. Kesin reçete için laboratuvar analizi yaptırılması önerilir.`,"");
+  }
+  if(highPh)addA(c.acid?`pH (${s.ph??"yüksek"}) ${c.n} için yüksek (asidik pH 4.5–5.5 idealdir): kükürtlü (SO₃) ve demir destekli besleme önceliklendirildi.`:`pH (${s.ph??"alkali"}) alkali düzeyde: fosfor, demir, çinko ve bor alımında kilitlenme riski görülebilir.`,"dg");
+  if(lowPh)addA(`pH (${s.ph??"asidik"}) asidik düzeyde: kalsiyum (CaO) ve toprak düzenleme desteği planlandı.`,"dg");
+  if(highLime)addA(`Kireç (%${s.kirec??"yüksek"}) yüksek: fosfor fiksasyonuna karşı MPPA DUO / kükürt (SO₃) destekli ürünler puanlandı.`,"dg");
+  if((s.ec!==null&&s.ec>2)||soilSaline)addA(`Tuzluluk / Çorak yapı (${s.ec!==null?s.ec+" dS/m":"yüksek risk"}): bölünmüş uygulama ve düşük tuz yükü gerekir.`,"dg");
   else if(saline)addA(`EC (${s.ec} dS/m) hafif tuzluluk sınırında: kök stresini azaltan destek ürünleri eklendi.`,"");
   if(lowOm)addA(`Organik madde (%${s.om}) düşük: %20 organik madde ve %15 hümik/fulvik asitli TIMACTIVE INRIZZA+ önerildi.`,"");
   if(c.legume)addA(`${c.n} baklagil grubundadır; kök yumruları azot bağladığı için azot dozu dengeli tutulup fosfor ve mikro element öne alındı.`,"");
-  if(s.bunye==="Kumlu")addA("Kumlu bünyede yıkanma hızlıdır; azotlu üst ve damlama gübreleri bölünerek verilmelidir.","");
+  if(sandy)addA(`${bt} yapısında su ve besin yıkanması hızlıdır; azotlu üst ve damlama gübreleri bölünerek verilmelidir.`,"");
+  if(heavy)addA(`${bt} yapısında havalanma ve kaymak bağlama riskine karşı toprak düzenleyici desteği faydalıdır.`,"");
   const mis=[];
   if(lowFe)mis.push("Demir (Fe)");if(lowZn)mis.push("Çinko (Zn)");if(lowMn)mis.push("Mangan (Mn)");if(lowCu)mis.push("Bakır (Cu)");if(lowB)mis.push("Bor (B)");
-  if(mis.length)addA("Eksik mikro elementler ("+mis.join(", ")+"): katalogdaki ilgili şelatlı yaprak/damlama ürünleri seçildi.","");
+  if(mis.length)addA("Düşük/eksik mikro elementler ("+mis.join(", ")+"): katalogdaki ilgili şelatlı yaprak/damlama ürünleri seçildi.","");
 
   const getC=code=>CAT.find(x=>x.c===code);
   const byKat=k=>CAT.filter(x=>x.kat===k);
@@ -446,12 +534,10 @@ function generateReport(){
     recs.push({name:item.name,icerik:item.icerik||"",yontem:item.yontem||"",period:item.period,dose,unit,total:+total.toFixed(1),tUnit,pkgCnt,pkg:item.pkg,tank,note:note+safTxt});
   };
 
-  // 1. Toprak Düzenleyici
-  if((lowOm||highLime||s.bunye==="Killi"||lowPh)&&!c.acid){
+  if((lowOm||highLime||heavy||lowPh)&&!c.acid){
     pushRec("TIMACTIVE_INRIZZA",lowOm?1.15:0.9,lowOm?`Organik madde (%${s.om}) düşük olduğu için %20 OM + %15 hümik/fulvik asit ve %25 SO₃ desteğiyle eklendi.`:"Toprak yapısını iyileştirmek, CaO/SO₃ dengesini ve kök havalanmasını güçlendirmek için eklendi.");
   }
 
-  // 2. Taban Gübresi — 6 MPPA DUO ürününün gerçek NPK değerlerine göre puanlama
   const tabanList=byKat("taban");
   if(tabanList.length){
     const bestTaban=pickBest(tabanList,x=>{
@@ -467,15 +553,13 @@ function generateReport(){
       return sc;
     });
     let tMul=c.bf;if(lowP||lowK)tMul*=1.1;else if(highP&&highK)tMul*=0.85;
-    pushRec(bestTaban,tMul,`Toprak N-P-K analizi ve ${c.n} ihtiyacına göre ${bestTaban.n}-${bestTaban.p}-${bestTaban.k} formülasyonu en yüksek uyumu verdiği için taban gübresi olarak seçildi.`);
+    pushRec(bestTaban,tMul,`Toprak N-P-K profili ve ${c.n} ihtiyacına göre ${bestTaban.n}-${bestTaban.p}-${bestTaban.k} formülasyonu en yüksek uyumu verdiği için taban gübresi olarak seçildi.`);
   }
 
-  // 3. Mikro Granül Başlangıç
   if(c.row&&(lowP||lowZn||s.p===null)){
     pushRec("GREENSTART",1,"Sıraya ekilen üründe %40 fosfor (%36 suda çözünür) ve %2 çinko içeriğiyle homojen çıkış ve erken köklenme için tohum bandına önerildi.");
   }
 
-  // 4. Azotlu Üst Gübre
   const azotList=byKat("azot").filter(x=>isDrip?true:x.c!=="TIMAZOT_DRIP_30");
   if(azotList.length&&(!isDrip||c.t==="tarla")&&!c.legume){
     const bestAzot=pickBest(azotList,x=>{
@@ -489,7 +573,6 @@ function generateReport(){
     pushRec(bestAzot,nMul,`${bestAzot.n}-${bestAzot.p}-${bestAzot.k} (+${bestAzot.so3} SO₃) içeriği, toprak azot/kükürt/potasyum dengesi ve ${f.sulama} tipine göre üst gübre olarak seçildi.`);
   }
 
-  // 5. Damlama Gübreleri (Yalnızca Damla Sulama seçildiyse)
   if(isDrip){
     if(highPh||highLime)pushRec("PHYSIOH",1,`Yüksek pH/kireç (${s.ph??"—"} / %${s.kirec??"—"}) nedeniyle kök bölgesinde pH tamponlama ve üre azotu (%15 N) için eklendi.`);
     if(lowFe||(highPh&&highLime)){
@@ -498,7 +581,7 @@ function generateReport(){
       pushRec("FA_GZ",lowOm?1.15:1,"Damla sulamada erken köklenme, organik stres toleransı ve 13-0-5 başlangıç desteği için eklendi.");
     }
     const kscStart=pickBest([getC("KSC_1"),getC("KSC_6")].filter(Boolean),x=>x.p*needP*1.2+x.k*needK+x.so3*needS*0.2);
-    if(kscStart)pushRec(kscStart,lowP?1.1:1,`Köklenme/çiçeklenme öncesi ${kscStart.n}-${kscStart.p}-${kscStart.k} oranı analizdeki fosfor ve potasyum ihtiyacına göre seçildi.`);
+    if(kscStart)pushRec(kscStart,lowP?1.1:1,`Köklenme/çiçeklenme öncesi ${kscStart.n}-${kscStart.p}-${kscStart.k} oranı fosfor ve potasyum ihtiyacına göre seçildi.`);
 
     if(!highN&&!c.legume)pushRec("KSC_2",c.nf,"Vejetatif gelişim döneminde %23 N + %35 SO₃ ile hızlı yeşil aksam ve kükürt beslemesi için eklendi.");
 
@@ -507,7 +590,7 @@ function generateReport(){
       if((highN||c.legume)&&x.n===0)sc+=18;
       return sc;
     });
-    if(kscFill)pushRec(kscFill,c.kf*(lowK?1.12:1),`Dolum ve kalite döneminde ${kscFill.n}-${kscFill.p}-${kscFill.k} oranı toprak azot/fosfor/potasyum dengesine göre seçildi.`);
+    if(kscFill)pushRec(kscFill,c.kf*(lowK?1.12:1),`Dolum ve kalite döneminde ${kscFill.n}-${kscFill.p}-${kscFill.k} oranı azot/fosfor/potasyum dengesine göre seçildi.`);
 
     if(lowK&&(c.fr||c.kf>=1.25))pushRec("FA_RECORD",1,"Düşük potasyum ve yüksek kalite beklentisi nedeniyle hasat öncesi saf 0-0-30 potasyum takviyesi eklendi.");
     if((c.fr||lowPh)&&!c.acid){
@@ -517,13 +600,12 @@ function generateReport(){
     if(mis.length>=2)pushRec("KSC_MIX",1,"Birden fazla mikro element eksikliği nedeniyle damlamadan %15 MgO + %28 SO₃ + tam EDTA şelatlı mikro element desteği eklendi.");
   }
 
-  // 6. Yaprak Gübreleri
   let leafCnt=0;
   if(!isDrip&&(lowOm||saline||c.t==="sebze")){
     pushRec("FA_STARTER",1,"Katalogda yapraktan uygulanan Fertiactyl STARTER (13-5-8), damlama dışı koşullarda erken kök ve stres desteği için eklendi.");leafCnt++;
   }
   if(lowFe&&!isDrip){pushRec("SEACTIV_ALTIS",1,"Demir eksikliğinde DTPA şelatlı %5 Fe + %1 Mn içerikli Seactiv ALTIS seçildi.");leafCnt++;}
-  if(lowCu){pushRec("SEACTIV_RAME",1,"Analizde bakır (Cu) düşük çıktığı için %11,9 Cu içerikli Seactiv RAME eklendi.");leafCnt++;}
+  if(lowCu){pushRec("SEACTIV_RAME",1,"Bakır (Cu) düşük olduğu için %11,9 Cu içerikli Seactiv RAME eklendi.");leafCnt++;}
   if(lowZn&&lowB){
     pushRec("SEACTIV_LEOS",1,"Hem bor (B) hem çinko (Zn) eksikliğinde %1,7 B + %2,6 Zn (EDTA) içerikli Seactiv LEOS seçildi.");leafCnt++;
   }else{
@@ -547,20 +629,22 @@ function generateReport(){
   const totUnit=m?"g/ağaç":"kg/da";
   addA(`Reçetenin toplam sağladığı saf besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit} (Kasım 2026 katalog NPK değerlerine göre).`,"ok");
 
-  LAST={f,s,c,alerts,recs,date:new Date().toLocaleDateString("tr-TR")};
+  LAST={f,s:rawSoil,c,alerts,recs,date:new Date().toLocaleDateString("tr-TR")};
   $("kpis").innerHTML=[
     ["Çiftçi",f.ciftci],["Ürün",c.n],["Konum",`${f.il} / ${f.ilce}`],
-    ["Toplam Alan",`${f.dekar} da`+(m?` · ${f.agac} ağaç`:"")],["Sulama",f.sulama],["Tarih",LAST.date]
+    ["Toplam Alan",`${f.dekar} da`+(m?` · ${f.agac} ağaç`:"")],["Sulama",f.sulama],
+    ["Toprak",s.bunye+(estInfo?" (Bölge tahmini)":"")||"Belirtilmedi"]
   ].map(([k,v])=>`<div class="kpi"><div class="kl">${esc(k)}</div><div class="kv">${esc(v)}</div></div>`).join("");
 
   $("bars").innerHTML=Object.keys(SOIL_META).map(k=>{
     const mt=SOIL_META[k],v=s[k],ev=evalKey(k,v),pct=v===null?0:Math.min(100,Math.max(4,v/mt.mx*100));
-    return `<div class="brow"><strong>${mt.l}</strong><div class="trk"><div class="fil" style="width:${pct}%;background:${ev.col}"></div></div><span>${v===null?"Girilmedi":`${v} ${mt.u}`}</span></div>`;
+    const tag=estInfo?" (tah.)":"";
+    return `<div class="brow"><strong>${mt.l}</strong><div class="trk"><div class="fil" style="width:${pct}%;background:${ev.col}"></div></div><span>${v===null?"Girilmedi":`${v} ${mt.u}${tag}`}</span></div>`;
   }).join("");
   $("alerts").innerHTML=alerts.map(a=>`<div class="al ${a.cls}">${esc(a.t)}</div>`).join("");
   $("prog").innerHTML=recs.map(r=>`<div class="pc"><div class="ph"><div><div class="pn">${esc(r.name)}</div><div class="pf">${r.icerik?esc(r.icerik)+" · ":""}Uygulama dönemi: ${esc(r.period)}</div></div><span class="pp">${r.dose} ${esc(r.unit)}</span></div><div class="pm"><div><span>Önerilen Doz</span><strong>${r.dose} ${esc(r.unit)}</strong></div><div><span>Toplam İhtiyaç</span><strong>${r.total} ${esc(r.tUnit)}</strong></div><div><span>Tahmini Ambalaj</span><strong>${r.pkgCnt} × ${r.pkg} ${esc(r.tUnit)}</strong></div>${r.tank?`<div><span>Depo Hesabı</span><strong>${esc(r.tank)}</strong></div>`:""}</div><p class="hint" style="margin:0;color:#33423a">${esc(r.note)}</p></div>`).join("");
 
-  const waLines=[`*Toprak Analizi & Gübreleme Programı* (${LAST.date})`,`Çiftçi: ${f.ciftci}`,`Ürün: ${c.n}`,`Bölge: ${f.il}/${f.ilce}${f.bolge?" · "+f.bolge:""}`,`Alan: ${f.dekar} da${m?" ("+f.agac+" ağaç)":""} | Sulama: ${f.sulama}`,`Toplam Saf Besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit}`,"","*Program:*"];
+  const waLines=[`*Toprak Analizi & Gübreleme Programı* (${LAST.date})`,`Çiftçi: ${f.ciftci}`,`Ürün: ${c.n}`,`Bölge: ${f.il}/${f.ilce}${f.bolge?" · "+f.bolge:""}`,`Alan: ${f.dekar} da${m?" ("+f.agac+" ağaç)":""} | Sulama: ${f.sulama}`,`Toprak: ${s.bunye||"Belirtilmedi"}${estInfo?" (Analiz girilmedi — Bölge tahmini)":""}`,`Toplam Saf Besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit}`,"","*Program:*"];
   recs.forEach((r,i)=>waLines.push(`${i+1}. ${r.name}${r.yontem?" ["+r.yontem+"]":""} — ${r.dose} ${r.unit} | Toplam: ${r.total} ${r.tUnit} (~${r.pkgCnt}x${r.pkg}${r.tUnit})${r.tank?" | "+r.tank:""}`));
   waLines.push("","_Not: Kasım 2026 katalog NPK değerlerine dayalı karar destek çıktısıdır; nihai dozaj resmî etiket ve yetkili mühendisçe teyit edilir._");
   $("wa").value=waLines.join("\n");
@@ -584,6 +668,7 @@ function openHistory(){
 }
 function loadRec(i){
   const x=loadHist()[i];if(!x)return;const f=x.f,s=x.s;
+  $("fUrunAra").value="";initCrops("");
   $("fCiftci").value=f.ciftci;$("fUrun").value=f.urun;onCropChange();$("fAgac").value=f.agac||"";$("fYas").value=f.yas||1;
   $("fAlan").value=f.alan;$("fBirim").value=f.birim;$("fSulama").value=f.sulama;$("fBolge").value=f.bolge||"";
   if(Object.keys(PROV).length){$("fIl").value=f.il;onProvChange();$("fIlce").value=f.ilce}else{$("fIlMan").value=f.il;$("fIlceMan").value=f.ilce}
@@ -605,9 +690,9 @@ function rstCat(){CAT=DEF_CAT.map(x=>({...x}));try{localStorage.removeItem("tima
 function expCat(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(CAT,null,2)],{type:"application/json"}));a.download="timac-katalog-2026.json";a.click()}
 function impCat(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d)&&d.length){CAT=d;try{localStorage.setItem("timac_cat_v4",JSON.stringify(CAT))}catch(x){}openCatalog();toast("JSON yüklendi")}}catch(err){toast("Geçersiz JSON dosyası")}};r.readAsText(f)}
 function cls(id){$(id).classList.add("hid")}
-function resetAll(){["fCiftci","fUrun","fBolge","fAlan","fSulama","fAgac","fIlMan","fIlceMan"].forEach(id=>$(id).value="");if(Object.keys(PROV).length){$("fIl").value="";onProvChange()}onCropChange();clearSoil();LAST=null;goStep(1)}
+function resetAll(){["fCiftci","fUrun","fUrunAra","fBolge","fAlan","fSulama","fAgac","fIlMan","fIlceMan"].forEach(id=>$(id).value="");$("cropSrchWrap").classList.add("hid");$("btnCropSrch").classList.remove("on");initCrops("");if(Object.keys(PROV).length){$("fIl").value="";onProvChange()}onCropChange();clearSoil();LAST=null;goStep(1)}
 
-initCrops();initProvs();$("hc").textContent=loadHist().length;
+initCrops("");initProvs();$("hc").textContent=loadHist().length;
 </script>
 </body>
 </html>
