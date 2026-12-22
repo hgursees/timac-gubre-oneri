@@ -3,14 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Toprak Analizi ve Gübreleme Programı — Timac Agro Öneri</title>
+<title>TimAsist (Gübreleme Programı) — Timac Agro</title>
 <style>
 :root{--b:#156134;--bd:#0d4223;--bs:#e8f4ec;--bg:#f2f5f3;--tx:#1b2620;--mu:#5b6b62;--br:#c9d6ce;--ln:#dce5df;--dg:#b92b27;--db:#fdecea;--wn:#a56500;--wb:#fff5e1;--ok:#166534;--ob:#e6f6ec;--in:#1d4ed8;--ib:#e8f0fe}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
 header{background:linear-gradient(135deg,var(--bd),var(--b));color:#fff;padding:13px 16px;box-shadow:0 2px 8px rgba(0,0,0,.14)}
 .hi{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.bt{font-size:1.05rem;font-weight:700}.bs{font-size:.76rem;opacity:.9}
+.hbrand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hsep{width:1px;height:34px;background:rgba(255,255,255,.28)}
+.ta-logo-dark{height:38px;width:auto;display:block;object-fit:contain}
+.ta-logo-light{height:30px;width:auto;display:block;object-fit:contain;mix-blend-mode:multiply}
+.bt{line-height:1.2}
+.bt-main{font-size:1.38rem;font-weight:800;letter-spacing:.3px}
+.bt-sub{font-size:.92rem;font-weight:300;opacity:.92;margin-left:3px}
+.bs{font-size:.76rem;opacity:.9;margin-top:2px}
 .ha{display:flex;gap:8px;flex-wrap:wrap}
 main{max-width:960px;margin:0 auto;padding:14px}
 .btn{border:1px solid transparent;border-radius:8px;padding:9px 14px;font-size:.9rem;font-weight:600;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -26,6 +33,7 @@ main{max-width:960px;margin:0 auto;padding:14px}
 .card{background:#fff;border:1px solid var(--ln);border-radius:10px;box-shadow:0 2px 10px rgba(15,40,25,.05);padding:16px;margin-bottom:14px}
 .card h2{margin:0 0 10px;font-size:1.03rem;color:var(--bd)}
 .card h3{margin:0 0 8px;font-size:.94rem}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .hid{display:none!important}
 .tbl{width:100%;border-collapse:collapse;border:1px solid #9bb0a3}
 .tbl th,.tbl td{border:1px solid #b5c5bc;padding:10px;vertical-align:middle}
@@ -75,16 +83,21 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
 .hi2{border:1px solid var(--ln);border-radius:8px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;background:#fafcfa}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#11261a;color:#fff;padding:9px 15px;border-radius:8px;font-size:.84rem;z-index:200}
 .phead,.sig{display:none}
-@media(max-width:640px){.tbl th{width:38%;font-size:.8rem;padding:8px}.g2,.ga{grid-template-columns:1fr}.brow{grid-template-columns:102px 1fr 104px;font-size:.75rem}.st{font-size:.73rem;padding:7px 4px}}
-@media print{body{background:#fff}header,.steps,.np,.mb,.toast{display:none!important}main{max-width:100%;padding:0}.card,.pc{box-shadow:none;border-color:#888;break-inside:avoid}.phead{display:block!important;border-bottom:2px solid var(--b);padding-bottom:6px;margin-bottom:10px}.sig{display:grid!important;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}.sig div{border-top:1px solid #333;padding-top:5px;text-align:center;font-size:.8rem}}
+.phead-in{display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media(max-width:640px){.ta-logo-dark{height:30px}.hsep{display:none}.bt-main{font-size:1.22rem}.bt-sub{font-size:.82rem}.tbl th{width:38%;font-size:.8rem;padding:8px}.g2,.ga{grid-template-columns:1fr}.brow{grid-template-columns:102px 1fr 104px;font-size:.75rem}.st{font-size:.73rem;padding:7px 4px}}
+@media print{body{background:#fff}header,.steps,.np,.mb,.toast{display:none!important}main{max-width:100%;padding:0}.card,.pc{box-shadow:none;border-color:#888;break-inside:avoid}.phead{display:block!important;border-bottom:2px solid var(--b);padding-bottom:8px;margin-bottom:12px}.sig{display:grid!important;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}.sig div{border-top:1px solid #333;padding-top:5px;text-align:center;font-size:.8rem}}
 </style>
 </head>
 <body>
 <header>
   <div class="hi">
-    <div>
-      <div class="bt">Toprak Analizi ve Gübreleme Programı</div>
-      <div class="bs">Timac Agro Ürün Ailesi — Karar Destek ve Demo Uygulaması</div>
+    <div class="hbrand">
+      <img class="ta-logo-dark hid" alt="Timac Agro">
+      <span id="hsep" class="hsep hid"></span>
+      <div>
+        <div class="bt"><span class="bt-main">TimAsist</span> <span class="bt-sub">(Gübreleme Programı)</span></div>
+        <div class="bs">Timac Agro Ürün Ailesi — Karar Destek Uygulaması</div>
+      </div>
     </div>
     <div class="ha">
       <button type="button" class="btn bg" onclick="openHistory()">Kayıtlar (<span id="hc">0</span>)</button>
@@ -171,13 +184,17 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
       </tbody>
     </table>
     <div id="err1" class="err hid"></div>
-    <div class="nav" style="justify-content:flex-end">
-      <button type="button" class="btn bp" onclick="nextToSoil()">Toprak Analizi Girişine Geç →</button>
+    <div class="nav">
+      <img class="ta-logo-light hid" alt="Timac Agro">
+      <button type="button" class="btn bp" style="margin-left:auto" onclick="nextToSoil()">Toprak Analizi Girişine Geç →</button>
     </div>
   </section>
 
   <section id="step2" class="card hid">
-    <h2>Toprak Analizi Değerleri</h2>
+    <div class="ch">
+      <h2 style="margin:0">Toprak Analizi Değerleri</h2>
+      <img class="ta-logo-light hid" style="height:28px" alt="Timac Agro">
+    </div>
     <div id="strip" class="strip"></div>
     <p class="hint">Raporunuzdaki değerleri giriniz. Toprak analizi hiç girilmezse, seçilen il / ilçe / bölgenin yaklaşık toprak profiline göre program oluşturulur.</p>
 
@@ -252,10 +269,19 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
 
   <section id="step3" class="hid">
     <div class="card">
-      <div class="phead"><strong style="font-size:1.1rem;color:#156134">Toprak Analizi ve Gübreleme Programı Raporu</strong><div style="font-size:.78rem;color:#444">Timac Agro Ürün Ailesi — Karar Destek Çıktısı</div></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <div class="phead">
+        <div class="phead-in">
+          <div>
+            <strong style="font-size:1.25rem;color:#156134">TimAsist</strong> <span style="font-size:.9rem;font-weight:300;color:#2c4736">(Gübreleme Programı)</span>
+            <div style="font-size:.78rem;color:#444;margin-top:2px">Timac Agro Ürün Ailesi — Karar Destek Raporu</div>
+          </div>
+          <img class="ta-logo-light hid" style="height:44px" alt="Timac Agro">
+        </div>
+      </div>
+      <div class="ch">
         <h2 style="margin:0">Üretici &amp; Parsel Özeti</h2>
-        <div class="np" style="display:flex;gap:8px">
+        <div class="np" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <img class="ta-logo-light hid" style="height:28px" alt="Timac Agro">
           <button type="button" class="btn bs2 sm" onclick="saveRecord()">Kaydet</button>
           <button type="button" class="btn bs2 sm" onclick="window.print()">A4 Yazdır / PDF</button>
         </div>
@@ -268,7 +294,10 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
     </div>
 
     <div class="card">
-      <h2>Önerilen Dönemlik Gübreleme Programı</h2>
+      <div class="ch">
+        <h2 style="margin:0">Önerilen Dönemlik Gübreleme Programı</h2>
+        <img class="ta-logo-light hid" style="height:28px" alt="Timac Agro">
+      </div>
       <div id="prog"></div>
       <div class="disc"><strong>Not:</strong> Ürün adları ve içerik değerleri Kasım 2026 Timac Agro kataloğundan alınmıştır; uygulama dozajları referans olup sağ üstteki <em>Katalog &amp; Kurallar</em> ekranından düzenlenebilir. Nihai uygulamalar yetkili ziraat mühendisleri ve resmî ürün etiketleri üzerinden doğrulanmalıdır.</div>
       <div class="sig"><div>Üretici / Çiftçi</div><div>Ziraat Mühendisi / Teknik Danışman</div></div>
@@ -339,6 +368,43 @@ const normTr=s=>String(s||"").toLocaleLowerCase("tr-TR").replace(/ı/g,"i").repl
 function loadCat(){try{const r=localStorage.getItem("timac_cat_v4");const d=r?JSON.parse(r):null;return Array.isArray(d)&&d.length?d:DEF_CAT.map(x=>({...x}))}catch(e){return DEF_CAT.map(x=>({...x}))}}
 function loadHist(){try{const d=JSON.parse(localStorage.getItem("timac_hist_v1")||"[]");return Array.isArray(d)?d:[]}catch(e){return[]}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hid");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("hid"),2400)}
+
+function initBrandLogos(){
+  const img=new Image();
+  img.onload=function(){
+    try{
+      const w=img.naturalWidth,h=img.naturalHeight;
+      if(!w||!h)return;
+      const c1=document.createElement("canvas");c1.width=w;c1.height=h;
+      const x1=c1.getContext("2d");x1.drawImage(img,0,0);
+      const id1=x1.getImageData(0,0,w,h),d1=id1.data;
+      const c2=document.createElement("canvas");c2.width=w;c2.height=h;
+      const x2=c2.getContext("2d");
+      const id2=x2.createImageData(w,h),d2=id2.data;
+      for(let i=0;i<d1.length;i+=4){
+        const r=d1[i],g=d1[i+1],b=d1[i+2],a0=d1[i+3];
+        if(a0<10){d1[i+3]=0;d2[i+3]=0;continue;}
+        const minC=Math.min(r,g,b),diff=255-minC;
+        if(diff<18){d1[i+3]=0;d2[i+3]=0;continue;}
+        const af=Math.min(1,(diff-14)/170),alpha=Math.round(af*255);
+        const ir=Math.max(0,Math.min(255,Math.round((r-255*(1-af))/af)));
+        const ig=Math.max(0,Math.min(255,Math.round((g-255*(1-af))/af)));
+        const ib=Math.max(0,Math.min(255,Math.round((b-255*(1-af))/af)));
+        d1[i]=ir;d1[i+1]=ig;d1[i+2]=ib;d1[i+3]=alpha;
+        const isGreen=(ig-ib>22)&&(ig>ir);
+        d2[i]=isGreen?178:255;d2[i+1]=isGreen?238:255;d2[i+2]=isGreen?118:255;d2[i+3]=alpha;
+      }
+      x1.putImageData(id1,0,0);x2.putImageData(id2,0,0);
+      const lightUrl=c1.toDataURL("image/png"),darkUrl=c2.toDataURL("image/png");
+      document.querySelectorAll(".ta-logo-light").forEach(el=>{el.src=lightUrl;el.style.mixBlendMode="normal";el.classList.remove("hid");});
+      document.querySelectorAll(".ta-logo-dark").forEach(el=>{el.src=darkUrl;el.classList.remove("hid");});
+      if($("hsep"))$("hsep").classList.remove("hid");
+    }catch(e){
+      document.querySelectorAll(".ta-logo-light").forEach(el=>{el.src="logo.png";el.classList.remove("hid");});
+    }
+  };
+  img.src="logo.png";
+}
 
 function initCrops(q){
   const src=(typeof window.TURKIYE_BITKILERI==="object"&&window.TURKIYE_BITKILERI)?window.TURKIYE_BITKILERI:FALLBACK_CROPS;
@@ -455,7 +521,6 @@ function generateReport(){
   const f=getForm(),rawSoil=getSoil(),c=CROPS[f.urun],m=c.t==="meyve";
   const isDrip=f.sulama.indexOf("Damla")!==-1;
 
-  // Sayısal toprak analizi hiç girilmediyse bölge profiline geç
   const hasAnyLab=Object.keys(SOIL_META).some(k=>rawSoil[k]!==null);
   let s=Object.assign({},rawSoil),estInfo=null;
   if(!hasAnyLab&&window.BOLGE_TOPRAK&&typeof window.BOLGE_TOPRAK.bul==="function"){
@@ -644,7 +709,7 @@ function generateReport(){
   $("alerts").innerHTML=alerts.map(a=>`<div class="al ${a.cls}">${esc(a.t)}</div>`).join("");
   $("prog").innerHTML=recs.map(r=>`<div class="pc"><div class="ph"><div><div class="pn">${esc(r.name)}</div><div class="pf">${r.icerik?esc(r.icerik)+" · ":""}Uygulama dönemi: ${esc(r.period)}</div></div><span class="pp">${r.dose} ${esc(r.unit)}</span></div><div class="pm"><div><span>Önerilen Doz</span><strong>${r.dose} ${esc(r.unit)}</strong></div><div><span>Toplam İhtiyaç</span><strong>${r.total} ${esc(r.tUnit)}</strong></div><div><span>Tahmini Ambalaj</span><strong>${r.pkgCnt} × ${r.pkg} ${esc(r.tUnit)}</strong></div>${r.tank?`<div><span>Depo Hesabı</span><strong>${esc(r.tank)}</strong></div>`:""}</div><p class="hint" style="margin:0;color:#33423a">${esc(r.note)}</p></div>`).join("");
 
-  const waLines=[`*Toprak Analizi & Gübreleme Programı* (${LAST.date})`,`Çiftçi: ${f.ciftci}`,`Ürün: ${c.n}`,`Bölge: ${f.il}/${f.ilce}${f.bolge?" · "+f.bolge:""}`,`Alan: ${f.dekar} da${m?" ("+f.agac+" ağaç)":""} | Sulama: ${f.sulama}`,`Toprak: ${s.bunye||"Belirtilmedi"}${estInfo?" (Analiz girilmedi — Bölge tahmini)":""}`,`Toplam Saf Besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit}`,"","*Program:*"];
+  const waLines=[`*TimAsist (Gübreleme Programı)* (${LAST.date})`,`Çiftçi: ${f.ciftci}`,`Ürün: ${c.n}`,`Bölge: ${f.il}/${f.ilce}${f.bolge?" · "+f.bolge:""}`,`Alan: ${f.dekar} da${m?" ("+f.agac+" ağaç)":""} | Sulama: ${f.sulama}`,`Toprak: ${s.bunye||"Belirtilmedi"}${estInfo?" (Analiz girilmedi — Bölge tahmini)":""}`,`Toplam Saf Besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit}`,"","*Program:*"];
   recs.forEach((r,i)=>waLines.push(`${i+1}. ${r.name}${r.yontem?" ["+r.yontem+"]":""} — ${r.dose} ${r.unit} | Toplam: ${r.total} ${r.tUnit} (~${r.pkgCnt}x${r.pkg}${r.tUnit})${r.tank?" | "+r.tank:""}`));
   waLines.push("","_Not: Kasım 2026 katalog NPK değerlerine dayalı karar destek çıktısıdır; nihai dozaj resmî etiket ve yetkili mühendisçe teyit edilir._");
   $("wa").value=waLines.join("\n");
@@ -692,7 +757,7 @@ function impCat(e){const f=e.target.files[0];if(!f)return;const r=new FileReader
 function cls(id){$(id).classList.add("hid")}
 function resetAll(){["fCiftci","fUrun","fUrunAra","fBolge","fAlan","fSulama","fAgac","fIlMan","fIlceMan"].forEach(id=>$(id).value="");$("cropSrchWrap").classList.add("hid");$("btnCropSrch").classList.remove("on");initCrops("");if(Object.keys(PROV).length){$("fIl").value="";onProvChange()}onCropChange();clearSoil();LAST=null;goStep(1)}
 
-initCrops("");initProvs();$("hc").textContent=loadHist().length;
+initBrandLogos();initCrops("");initProvs();$("hc").textContent=loadHist().length;
 </script>
 </body>
 </html>
