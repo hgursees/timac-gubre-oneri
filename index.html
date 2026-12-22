@@ -369,6 +369,21 @@ function loadCat(){try{const r=localStorage.getItem("timac_cat_v4");const d=r?JS
 function loadHist(){try{const d=JSON.parse(localStorage.getItem("timac_hist_v1")||"[]");return Array.isArray(d)?d:[]}catch(e){return[]}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hid");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("hid"),2400)}
 
+function fmtArea(f){
+  const a=f.alan??f.dekar??0;
+  const d=f.dekar??a;
+  const m2=Math.round(d*1000).toLocaleString("tr-TR");
+  if(f.birim==="donum")return `${a} Dönüm (= ${d} Dekar · ${m2} m²)`;
+  if(f.birim==="ha")return `${a} Hektar (= ${d} Dekar · ${m2} m²)`;
+  return `${a} Dekar (${m2} m²)`;
+}
+function fmtAreaShort(f){
+  const a=f.alan??f.dekar??0,d=f.dekar??a;
+  if(f.birim==="donum")return `${a} Dönüm (${d} da)`;
+  if(f.birim==="ha")return `${a} Hektar (${d} da)`;
+  return `${a} Dekar`;
+}
+
 function initBrandLogos(){
   const img=new Image();
   img.onload=function(){
@@ -470,7 +485,7 @@ function getLoc(){
 }
 function getForm(){
   const l=getLoc(),u=$("fUrun").value,a=num("fAlan"),bm=$("fBirim").value;
-  return{ciftci:$("fCiftci").value.trim(),urun:u,il:l.il,ilce:l.ilce,bolge:l.bolge,alan:a,birim:bm,dekar:a?(bm==="ha"?a*10:a):0,sulama:$("fSulama").value,agac:num("fAgac"),yas:+$("fYas").value||1};
+  return{ciftci:$("fCiftci").value.trim(),urun:u,il:l.il,ilce:l.ilce,bolge:l.bolge,alan:a,birim:bm,dekar:a?(bm==="ha"?+(a*10).toFixed(2):+a.toFixed(2)):0,sulama:$("fSulama").value,agac:num("fAgac"),yas:+$("fYas").value||1};
 }
 function getSoil(){
   const o={bunye:$("sBunye").value,hedef:num("sHedef"),depo:num("sDepo"),su:num("sSu")};
@@ -507,7 +522,7 @@ function valStep1(){
 function nextToSoil(){
   if(!valStep1())return;
   const f=getForm(),c=CROPS[f.urun];
-  $("strip").innerHTML=`<span><strong>Çiftçi:</strong> ${esc(f.ciftci)}</span><span><strong>Ürün:</strong> ${esc(c.n)}</span><span><strong>Bölge:</strong> ${esc(f.il)} / ${esc(f.ilce)}${f.bolge?" · "+esc(f.bolge):""}</span><span><strong>Alan:</strong> ${f.dekar} da${c.t==="meyve"?" · "+f.agac+" ağaç":""}</span><span><strong>Sulama:</strong> ${esc(f.sulama)}</span>`;
+  $("strip").innerHTML=`<span><strong>Çiftçi:</strong> ${esc(f.ciftci)}</span><span><strong>Ürün:</strong> ${esc(c.n)}</span><span><strong>Bölge:</strong> ${esc(f.il)} / ${esc(f.ilce)}${f.bolge?" · "+esc(f.bolge):""}</span><span><strong>Alan:</strong> ${esc(fmtArea(f))}${c.t==="meyve"?" · "+f.agac+" ağaç":""}</span><span><strong>Sulama:</strong> ${esc(f.sulama)}</span>`;
   goStep(2);
 }
 function clearSoil(){
@@ -574,6 +589,7 @@ function generateReport(){
   const pickBest=(list,scoreFn)=>list.slice().sort((a,b)=>scoreFn(b)-scoreFn(a))[0];
 
   const recs=[],used=new Set();
+  const areaU=f.birim==="donum"?"dönüm":"da";
   let sumN=0,sumP=0,sumK=0;
   const pushRec=(itemOrCode,mult,note)=>{
     const item=typeof itemOrCode==="string"?getC(itemOrCode):itemOrCode;
@@ -581,7 +597,8 @@ function generateReport(){
     used.add(item.c);
     const raw=m?(item.ad*f.yas*mult):(item.td*mult);
     const dose=m?(raw>=10?Math.round(raw):+raw.toFixed(1)):+raw.toFixed(2);
-    const unit=m?item.au:item.tu;
+    const rawUnit=m?item.au:item.tu;
+    const unit=(!m&&f.birim==="donum")?rawUnit.replace("/da","/dönüm"):rawUnit;
     const total=m?(dose*f.agac)/1000:dose*f.dekar;
     const tUnit=item.pu;
     const pkgCnt=item.pkg>0?Math.ceil(total/item.pkg):0;
@@ -594,7 +611,7 @@ function generateReport(){
     const pP=+(dose*(item.p||0)/100).toFixed(2);
     const pK=+(dose*(item.k||0)/100).toFixed(2);
     sumN+=pN;sumP+=pP;sumK+=pK;
-    const npkUnit=m?(unit.startsWith("ml")?"ml":"g")+"/ağaç":(unit.startsWith("L")?"L":"kg")+"/da";
+    const npkUnit=m?(unit.startsWith("ml")?"ml":"g")+"/ağaç":(unit.startsWith("L")?"L":"kg")+"/"+areaU;
     const safTxt=(pN||pP||pK)?` [Sağlanan saf besin: ${pN} N · ${pP} P₂O₅ · ${pK} K₂O ${npkUnit}]`:"";
     recs.push({name:item.name,icerik:item.icerik||"",yontem:item.yontem||"",period:item.period,dose,unit,total:+total.toFixed(1),tUnit,pkgCnt,pkg:item.pkg,tank,note:note+safTxt});
   };
@@ -691,13 +708,14 @@ function generateReport(){
     pushRec("SEACTIV_954",1,"Vejetatif dönemde stres toleransı ve 9-5-4 + tam EDTA şelatlı mikro element desteği için Seactiv 954 eklendi.");
   }
 
-  const totUnit=m?"g/ağaç":"kg/da";
+  const totUnit=m?"g/ağaç":"kg/"+areaU;
   addA(`Reçetenin toplam sağladığı saf besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit} (Kasım 2026 katalog NPK değerlerine göre).`,"ok");
 
   LAST={f,s:rawSoil,c,alerts,recs,date:new Date().toLocaleDateString("tr-TR")};
+  const alanTxt=fmtArea(f)+(m?` · ${f.agac} ağaç`:"");
   $("kpis").innerHTML=[
     ["Çiftçi",f.ciftci],["Ürün",c.n],["Konum",`${f.il} / ${f.ilce}`],
-    ["Toplam Alan",`${f.dekar} da`+(m?` · ${f.agac} ağaç`:"")],["Sulama",f.sulama],
+    ["Toplam Alan",alanTxt],["Sulama",f.sulama],
     ["Toprak",s.bunye+(estInfo?" (Bölge tahmini)":"")||"Belirtilmedi"]
   ].map(([k,v])=>`<div class="kpi"><div class="kl">${esc(k)}</div><div class="kv">${esc(v)}</div></div>`).join("");
 
@@ -709,7 +727,7 @@ function generateReport(){
   $("alerts").innerHTML=alerts.map(a=>`<div class="al ${a.cls}">${esc(a.t)}</div>`).join("");
   $("prog").innerHTML=recs.map(r=>`<div class="pc"><div class="ph"><div><div class="pn">${esc(r.name)}</div><div class="pf">${r.icerik?esc(r.icerik)+" · ":""}Uygulama dönemi: ${esc(r.period)}</div></div><span class="pp">${r.dose} ${esc(r.unit)}</span></div><div class="pm"><div><span>Önerilen Doz</span><strong>${r.dose} ${esc(r.unit)}</strong></div><div><span>Toplam İhtiyaç</span><strong>${r.total} ${esc(r.tUnit)}</strong></div><div><span>Tahmini Ambalaj</span><strong>${r.pkgCnt} × ${r.pkg} ${esc(r.tUnit)}</strong></div>${r.tank?`<div><span>Depo Hesabı</span><strong>${esc(r.tank)}</strong></div>`:""}</div><p class="hint" style="margin:0;color:#33423a">${esc(r.note)}</p></div>`).join("");
 
-  const waLines=[`*TimAsist (Gübreleme Programı)* (${LAST.date})`,`Çiftçi: ${f.ciftci}`,`Ürün: ${c.n}`,`Bölge: ${f.il}/${f.ilce}${f.bolge?" · "+f.bolge:""}`,`Alan: ${f.dekar} da${m?" ("+f.agac+" ağaç)":""} | Sulama: ${f.sulama}`,`Toprak: ${s.bunye||"Belirtilmedi"}${estInfo?" (Analiz girilmedi — Bölge tahmini)":""}`,`Toplam Saf Besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit}`,"","*Program:*"];
+  const waLines=[`*TimAsist (Gübreleme Programı)* (${LAST.date})`,`Çiftçi: ${f.ciftci}`,`Ürün: ${c.n}`,`Bölge: ${f.il}/${f.ilce}${f.bolge?" · "+f.bolge:""}`,`Alan: ${fmtArea(f)}${m?" ("+f.agac+" ağaç)":""} | Sulama: ${f.sulama}`,`Toprak: ${s.bunye||"Belirtilmedi"}${estInfo?" (Analiz girilmedi — Bölge tahmini)":""}`,`Toplam Saf Besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit}`,"","*Program:*"];
   recs.forEach((r,i)=>waLines.push(`${i+1}. ${r.name}${r.yontem?" ["+r.yontem+"]":""} — ${r.dose} ${r.unit} | Toplam: ${r.total} ${r.tUnit} (~${r.pkgCnt}x${r.pkg}${r.tUnit})${r.tank?" | "+r.tank:""}`));
   waLines.push("","_Not: Kasım 2026 katalog NPK değerlerine dayalı karar destek çıktısıdır; nihai dozaj resmî etiket ve yetkili mühendisçe teyit edilir._");
   $("wa").value=waLines.join("\n");
@@ -728,7 +746,7 @@ function saveRecord(){
 }
 function openHistory(){
   const h=loadHist();
-  $("histList").innerHTML=h.length?h.map((x,i)=>`<div class="hi2"><div><strong>${esc(x.f.ciftci)}</strong> — ${esc(x.c.n)}<div class="hint">${esc(x.f.il)}/${esc(x.f.ilce)} · ${x.f.dekar} da · ${esc(x.date)}</div></div><div style="display:flex;gap:6px"><button class="btn bs2 sm" onclick="loadRec(${i})">Aç</button><button class="btn bdg sm" onclick="delRec(${i})">Sil</button></div></div>`).join(""):'<p class="hint">Henüz kayıt yok.</p>';
+  $("histList").innerHTML=h.length?h.map((x,i)=>`<div class="hi2"><div><strong>${esc(x.f.ciftci)}</strong> — ${esc(x.c.n)}<div class="hint">${esc(x.f.il)}/${esc(x.f.ilce)} · ${esc(fmtAreaShort(x.f))} · ${esc(x.date)}</div></div><div style="display:flex;gap:6px"><button class="btn bs2 sm" onclick="loadRec(${i})">Aç</button><button class="btn bdg sm" onclick="delRec(${i})">Sil</button></div></div>`).join(""):'<p class="hint">Henüz kayıt yok.</p>';
   $("histModal").classList.remove("hid");
 }
 function loadRec(i){
