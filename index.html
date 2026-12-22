@@ -369,6 +369,10 @@ function loadCat(){try{const r=localStorage.getItem("timac_cat_v4");const d=r?JS
 function loadHist(){try{const d=JSON.parse(localStorage.getItem("timac_hist_v1")||"[]");return Array.isArray(d)?d:[]}catch(e){return[]}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hid");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("hid"),2400)}
 
+function fmtYontem(y){
+  const m={"Taban":"Topraktan (Taban)","Ekim Bandı":"Topraktan (Ekim Bandı)","Üst":"Topraktan (Üst)","Damla Sulama":"Damlama Sulamadan","Yapraktan":"Yapraktan"};
+  return m[y]||y||"Belirtilmedi";
+}
 function fmtArea(f){
   const a=f.alan??f.dekar??0;
   const d=f.dekar??a;
@@ -725,10 +729,10 @@ function generateReport(){
     return `<div class="brow"><strong>${mt.l}</strong><div class="trk"><div class="fil" style="width:${pct}%;background:${ev.col}"></div></div><span>${v===null?"Girilmedi":`${v} ${mt.u}${tag}`}</span></div>`;
   }).join("");
   $("alerts").innerHTML=alerts.map(a=>`<div class="al ${a.cls}">${esc(a.t)}</div>`).join("");
-  $("prog").innerHTML=recs.map(r=>`<div class="pc"><div class="ph"><div><div class="pn">${esc(r.name)}</div><div class="pf">${r.icerik?esc(r.icerik)+" · ":""}Uygulama dönemi: ${esc(r.period)}</div></div><span class="pp">${r.dose} ${esc(r.unit)}</span></div><div class="pm"><div><span>Önerilen Doz</span><strong>${r.dose} ${esc(r.unit)}</strong></div><div><span>Toplam İhtiyaç</span><strong>${r.total} ${esc(r.tUnit)}</strong></div><div><span>Tahmini Ambalaj</span><strong>${r.pkgCnt} × ${r.pkg} ${esc(r.tUnit)}</strong></div>${r.tank?`<div><span>Depo Hesabı</span><strong>${esc(r.tank)}</strong></div>`:""}</div><p class="hint" style="margin:0;color:#33423a">${esc(r.note)}</p></div>`).join("");
+  $("prog").innerHTML=recs.map(r=>`<div class="pc"><div class="ph"><div><div class="pn">${esc(r.name)}</div><div class="pf">${r.icerik?esc(r.icerik)+" · ":""}Uygulama dönemi: ${esc(r.period)}</div></div><span class="pp">${r.dose} ${esc(r.unit)}</span></div><div class="pm"><div><span>Önerilen Doz</span><strong>${r.dose} ${esc(r.unit)}</strong></div><div><span>Toplam İhtiyaç</span><strong>${r.total} ${esc(r.tUnit)}</strong></div><div><span>Tahmini Ambalaj</span><strong>${r.pkgCnt} × ${r.pkg} ${esc(r.tUnit)}</strong></div><div><span>Uygulama Türü</span><strong>${esc(fmtYontem(r.yontem))}</strong></div>${r.tank?`<div><span>Depo Hesabı</span><strong>${esc(r.tank)}</strong></div>`:""}</div><p class="hint" style="margin:0;color:#33423a">${esc(r.note)}</p></div>`).join("");
 
   const waLines=[`*TimAsist (Gübreleme Programı)* (${LAST.date})`,`Çiftçi: ${f.ciftci}`,`Ürün: ${c.n}`,`Bölge: ${f.il}/${f.ilce}${f.bolge?" · "+f.bolge:""}`,`Alan: ${fmtArea(f)}${m?" ("+f.agac+" ağaç)":""} | Sulama: ${f.sulama}`,`Toprak: ${s.bunye||"Belirtilmedi"}${estInfo?" (Analiz girilmedi — Bölge tahmini)":""}`,`Toplam Saf Besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit}`,"","*Program:*"];
-  recs.forEach((r,i)=>waLines.push(`${i+1}. ${r.name}${r.yontem?" ["+r.yontem+"]":""} — ${r.dose} ${r.unit} | Toplam: ${r.total} ${r.tUnit} (~${r.pkgCnt}x${r.pkg}${r.tUnit})${r.tank?" | "+r.tank:""}`));
+  recs.forEach((r,i)=>waLines.push(`${i+1}. ${r.name} [${fmtYontem(r.yontem)}] — ${r.dose} ${r.unit} | Toplam: ${r.total} ${r.tUnit} (~${r.pkgCnt}x${r.pkg}${r.tUnit})${r.tank?" | "+r.tank:""}`));
   waLines.push("","_Not: Kasım 2026 katalog NPK değerlerine dayalı karar destek çıktısıdır; nihai dozaj resmî etiket ve yetkili mühendisçe teyit edilir._");
   $("wa").value=waLines.join("\n");
   goStep(3);
