@@ -246,7 +246,7 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
     <div class="card">
       <h2>Önerilen Dönemlik Gübreleme Programı</h2>
       <div id="prog"></div>
-      <div class="disc"><strong>Not:</strong> Ürün adları ve dozajlar demo/karar destek amaçlı referans değerlerdir; sağ üstteki <em>Katalog &amp; Kurallar</em> ekranından düzenlenebilir. Nihai uygulamalar yetkili ziraat mühendisleri ve resmî ürün etiketleri üzerinden doğrulanmalıdır.</div>
+      <div class="disc"><strong>Not:</strong> Ürün adları ve içerik değerleri Kasım 2026 Timac Agro kataloğundan alınmıştır; uygulama dozajları referans olup sağ üstteki <em>Katalog &amp; Kurallar</em> ekranından düzenlenebilir. Nihai uygulamalar yetkili ziraat mühendisleri ve resmî ürün etiketleri üzerinden doğrulanmalıdır.</div>
       <div class="sig"><div>Üretici / Çiftçi</div><div>Ziraat Mühendisi / Teknik Danışman</div></div>
     </div>
 
@@ -292,28 +292,21 @@ input:focus,select:focus{outline:2px solid rgba(21,97,52,.22);border-color:var(-
 <script src="urunler.js"></script>
 <script>
 const CROPS={
-  misir:{n:"Mısır (Dane / Silajlık)",t:"tarla",row:true,bf:1.15,nf:1.2,kf:1.05,su:25},
-  bugday:{n:"Buğday",t:"tarla",row:false,bf:1,nf:1,kf:0.9,su:25},
-  arpa:{n:"Arpa",t:"tarla",row:false,bf:0.9,nf:0.9,kf:0.85,su:25},
-  aycicegi:{n:"Ayçiçeği",t:"tarla",row:true,bf:0.95,nf:0.85,kf:1.05,su:25},
-  sekerpancari:{n:"Şeker Pancarı",t:"tarla",row:true,bf:1.25,nf:1.1,kf:1.2,su:30},
-  patates:{n:"Patates",t:"sebze",row:true,bf:1.2,nf:1.05,kf:1.25,su:30},
-  domates:{n:"Domates",t:"sebze",row:true,bf:1.2,nf:1.1,kf:1.3,su:40},
-  erik:{n:"Erik",t:"meyve",row:false,bf:1,nf:1,kf:1.15,su:100},
-  findik:{n:"Fındık",t:"meyve",row:false,bf:1,nf:0.95,kf:1.05,su:80},
-  zeytin:{n:"Zeytin",t:"meyve",row:false,bf:1,nf:0.9,kf:1.15,su:100},
-  elma:{n:"Elma",t:"meyve",row:false,bf:1.05,nf:1,kf:1.15,su:100},
-  ceviz:{n:"Ceviz",t:"meyve",row:false,bf:1.15,nf:1.05,kf:1.1,su:120},
-  trabzonhurmasi:{n:"Trabzon Hurması",t:"meyve",row:false,bf:1,nf:0.95,kf:1.15,su:100}
+  misir:{n:"Mısır (Dane / Silajlık)",t:"tarla",row:true,bf:1.15,nf:1.25,pf:1.1,kf:1.05,su:25},
+  bugday:{n:"Buğday",t:"tarla",row:false,bf:1,nf:1.05,pf:1.15,kf:0.7,su:25},
+  arpa:{n:"Arpa",t:"tarla",row:false,bf:0.9,nf:0.9,pf:1.1,kf:0.65,su:25},
+  aycicegi:{n:"Ayçiçeği",t:"tarla",row:true,bf:0.95,nf:0.85,pf:1,kf:1.15,su:25},
+  sekerpancari:{n:"Şeker Pancarı",t:"tarla",row:true,bf:1.25,nf:1.1,pf:1.05,kf:1.35,su:30},
+  patates:{n:"Patates",t:"sebze",row:true,bf:1.2,nf:1.05,pf:1.1,kf:1.4,su:30},
+  domates:{n:"Domates",t:"sebze",row:true,bf:1.2,nf:1.1,pf:1.1,kf:1.4,su:40},
+  erik:{n:"Erik",t:"meyve",row:false,bf:1,nf:1,pf:0.95,kf:1.3,su:100},
+  findik:{n:"Fındık",t:"meyve",row:false,bf:1,nf:0.95,pf:0.9,kf:1.15,su:80},
+  zeytin:{n:"Zeytin",t:"meyve",row:false,bf:1,nf:0.9,pf:0.9,kf:1.25,su:100},
+  elma:{n:"Elma",t:"meyve",row:false,bf:1.05,nf:1,pf:0.95,kf:1.25,su:100},
+  ceviz:{n:"Ceviz",t:"meyve",row:false,bf:1.15,nf:1.05,pf:1,kf:1.2,su:120},
+  trabzonhurmasi:{n:"Trabzon Hurması",t:"meyve",row:false,bf:1,nf:0.95,pf:0.95,kf:1.3,su:100}
 };
-const FALLBACK_CAT=[
-  {c:"EF_TOP_45",name:"Eurofertil TOP 45",icerik:"10-18-10 + 18 SO₃ + B + Zn",yontem:"Taban",period:"Ekim / Dikim Taban",td:25,ad:300,tu:"kg/da",au:"g/ağaç",pkg:25,pu:"kg"},
-  {c:"FA_GZ",name:"Fertiactyl GZ",icerik:"13-0-5 + Fertiactyl",yontem:"Kök / Damla",period:"Çıkış / Köklenme",td:0.4,ad:25,tu:"L/da",au:"ml/ağaç",pkg:5,pu:"L"},
-  {c:"SULFAMO_23",name:"Sulfamo 23 N-PRO",icerik:"23 N + 30 SO₃ + 4 MgO",yontem:"Üst",period:"Üst Gübreleme",td:25,ad:250,tu:"kg/da",au:"g/ağaç",pkg:25,pu:"kg"},
-  {c:"FL_VITAL",name:"Fertileader Vital",icerik:"9-5-4 + Mikro + Seactiv",yontem:"Yapraktan",period:"Vejetatif Yaprak",td:0.3,ad:20,tu:"L/da",au:"ml/ağaç",pkg:5,pu:"L"},
-  {c:"KSC_3",name:"KSC III (Yeşil)",icerik:"15-5-35 + Mikro",yontem:"Damla Sulama",period:"Dolum Dönemi",td:4,ad:110,tu:"kg/da",au:"g/ağaç",pkg:25,pu:"kg"}
-];
-const DEF_CAT=(Array.isArray(window.TIMAC_URUNLER)&&window.TIMAC_URUNLER.length)?window.TIMAC_URUNLER:FALLBACK_CAT;
+const DEF_CAT=(Array.isArray(window.TIMAC_URUNLER)&&window.TIMAC_URUNLER.length)?window.TIMAC_URUNLER:[];
 const SOIL_META={
   ph:{id:"sPh",l:"pH",u:"",mx:10},ec:{id:"sEc",l:"EC",u:"dS/m",mx:4},kirec:{id:"sKirec",l:"Kireç",u:"%",mx:40},
   om:{id:"sOm",l:"Org. Madde",u:"%",mx:5},n:{id:"sN",l:"Azot (N)",u:"%",mx:0.35},p:{id:"sP",l:"Fosfor (P₂O₅)",u:"kg/da",mx:15},
@@ -324,7 +317,7 @@ let PROV={},CAT=loadCat(),LAST=null,tt=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const num=id=>{const v=$(id).value.trim().replace(",",".");return v===""||isNaN(+v)?null:+v};
-function loadCat(){try{const r=localStorage.getItem("timac_cat_v3");const d=r?JSON.parse(r):null;return Array.isArray(d)&&d.length?d:DEF_CAT.map(x=>({...x}))}catch(e){return DEF_CAT.map(x=>({...x}))}}
+function loadCat(){try{const r=localStorage.getItem("timac_cat_v4");const d=r?JSON.parse(r):null;return Array.isArray(d)&&d.length?d:DEF_CAT.map(x=>({...x}))}catch(e){return DEF_CAT.map(x=>({...x}))}}
 function loadHist(){try{const d=JSON.parse(localStorage.getItem("timac_hist_v1")||"[]");return Array.isArray(d)?d:[]}catch(e){return[]}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hid");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("hid"),2400)}
 
@@ -398,33 +391,49 @@ function clearSoil(){
   $("sBunye").value="";$("sHedef").value="";$("sDepo").value="";$("sSu").value="";
   Object.keys(SOIL_META).forEach(k=>{$(SOIL_META[k].id).value="";badge(k)});
 }
+
 function generateReport(){
   if(!valStep1())return;
+  if(!CAT.length){toast("urunler.js yüklenmemiş!");return}
   const f=getForm(),s=getSoil(),c=CROPS[f.urun],m=c.t==="meyve",isDrip=f.sulama==="Damla Sulama";
+
+  // Toprak analizinden NPK ve mikro element ihtiyaç katsayıları
   const highPh=s.ph!==null&&s.ph>7.5,lowPh=s.ph!==null&&s.ph<6.0,highLime=s.kirec!==null&&s.kirec>15;
-  const lowP=s.p!==null&&s.p<5,lowK=s.k!==null&&s.k<35,lowN=s.n!==null&&s.n<0.09,highN=s.n!==null&&s.n>0.17;
   const lowOm=s.om!==null&&s.om<2,saline=s.ec!==null&&s.ec>1.2;
-  const lowFe=s.fe!==null&&s.fe<2.5,lowZn=s.zn!==null&&s.zn<0.6,lowB=s.b!==null&&s.b<0.6,lowMn=s.mn!==null&&s.mn<4,lowCu=s.cu!==null&&s.cu<0.2;
+  const lowN=s.n!==null&&s.n<0.09,highN=s.n!==null&&s.n>0.17;
+  const lowP=s.p!==null&&s.p<5,highP=s.p!==null&&s.p>10;
+  const lowK=s.k!==null&&s.k<35,highK=s.k!==null&&s.k>55;
+  const lowFe=s.fe!==null&&s.fe<2.5,lowZn=s.zn!==null&&s.zn<0.6,lowMn=s.mn!==null&&s.mn<4,lowCu=s.cu!==null&&s.cu<0.2,lowB=s.b!==null&&s.b<0.6;
+
+  // NPK ihtiyaç puanları (0..3 arası) — gerçek katalog NPK değerleriyle eşleştirme için
+  const needN=(lowN?2.6:highN?0.35:1.4)*c.nf;
+  const needP=(lowP?2.8:highP?0.45:1.5)*c.pf*(highLime||highPh?1.15:1);
+  const needK=(lowK?2.8:highK?0.3:1.2)*c.kf;
+  const needS=(highPh||highLime)?1.6:0.7;
+  const needCa=(lowPh||m||f.urun==="domates")?1.5:0.4;
 
   const alerts=[],addA=(t,cls)=>alerts.push({t,cls});
   if(highPh)addA(`pH (${s.ph}) alkali düzeyde: fosfor, demir, çinko ve bor alımında kilitlenme riski görülebilir.`,"dg");
-  if(lowPh)addA(`pH (${s.ph}) asidik düzeyde: pH dengeleme ve kalsiyum/magnezyum desteği (Physiomax 975) planlandı.`,"dg");
-  if(highLime)addA(`Kireç (%${s.kirec}) yüksek: fosfor fiksasyonuna karşı MPPA DUO / TOP-PHOS teknolojili taban ürünleri tercih edildi.`,"dg");
-  if(s.ec!==null&&s.ec>2)addA(`EC (${s.ec} dS/m) yüksek tuzluluk işaret ediyor: tuz indeksi düşük ürünler ve bölünmüş sulama önerilir.`,"dg");
-  else if(saline)addA(`EC (${s.ec} dS/m) hafif tuzluluk sınırında: kök bölgesi stresini azaltan biyostimülant desteği eklendi.`,"");
-  if(lowOm)addA(`Organik madde (%${s.om}) düşük: kök aktivasyonu ve besin tutulumu için Fertiactyl desteği güçlendirildi.`,"");
-  if(s.bunye==="Kumlu")addA("Kumlu bünyede besin yıkanması hızlıdır; azotlu üst gübreler ve damla uygulamaları bölünerek verilmelidir.","");
+  if(lowPh)addA(`pH (${s.ph}) asidik düzeyde: kalsiyum (CaO) ve toprak düzenleme desteği planlandı.`,"dg");
+  if(highLime)addA(`Kireç (%${s.kirec}) yüksek: fosfor fiksasyonuna karşı MPPA DUO / kükürt (SO₃) destekli ürünler puanlandı.`,"dg");
+  if(s.ec!==null&&s.ec>2)addA(`EC (${s.ec} dS/m) yüksek tuzluluk işaret ediyor: bölünmüş uygulama ve düşük tuz yükü gerekir.`,"dg");
+  else if(saline)addA(`EC (${s.ec} dS/m) hafif tuzluluk sınırında: kök stresini azaltan destek ürünleri eklendi.`,"");
+  if(lowOm)addA(`Organik madde (%${s.om}) düşük: %20 organik madde ve %15 hümik/fulvik asitli TIMACTIVE INRIZZA+ önerildi.`,"");
+  if(s.bunye==="Kumlu")addA("Kumlu bünyede yıkanma hızlıdır; azotlu üst ve damlama gübreleri bölünerek verilmelidir.","");
   const mis=[];
   if(lowFe)mis.push("Demir (Fe)");if(lowZn)mis.push("Çinko (Zn)");if(lowMn)mis.push("Mangan (Mn)");if(lowCu)mis.push("Bakır (Cu)");if(lowB)mis.push("Bor (B)");
-  if(mis.length)addA("Eksik tespit edilen mikro elementler: "+mis.join(", ")+". İlgili Fertileader / Fertiactyl ürünleri reçeteye eklendi.","");
-  if(!alerts.length)addA("Girilen değerlerde kritik bir risk sinyali görünmüyor; seçilen ürün ve sulama tipine göre dengeli Timac Agro programı oluşturuldu.","ok");
+  if(mis.length)addA("Eksik mikro elementler ("+mis.join(", ")+"): katalogdaki ilgili şelatlı yaprak/damlama ürünleri seçildi.","");
 
-  const getC=code=>CAT.find(x=>x.c===code)||DEF_CAT.find(x=>x.c===code);
+  const getC=code=>CAT.find(x=>x.c===code);
+  const byKat=k=>CAT.filter(x=>x.kat===k);
+  const pickBest=(list,scoreFn)=>list.slice().sort((a,b)=>scoreFn(b)-scoreFn(a))[0];
+
   const recs=[],used=new Set();
-  const pushRec=(code,mult,note)=>{
-    if(used.has(code))return;
-    const item=getC(code);if(!item)return;
-    used.add(code);
+  let sumN=0,sumP=0,sumK=0;
+  const pushRec=(itemOrCode,mult,note)=>{
+    const item=typeof itemOrCode==="string"?getC(itemOrCode):itemOrCode;
+    if(!item||used.has(item.c))return;
+    used.add(item.c);
     const raw=m?(item.ad*f.yas*mult):(item.td*mult);
     const dose=m?(raw>=10?Math.round(raw):+raw.toFixed(1)):+raw.toFixed(2);
     const unit=m?item.au:item.tu;
@@ -436,85 +445,119 @@ function generateReport(){
       const tks=Math.ceil((s.su*f.dekar)/s.depo);
       tank=`${tks} depo (${(total/tks).toFixed(2)} ${tUnit}/depo)`;
     }
-    recs.push({name:item.name,icerik:item.icerik||"",yontem:item.yontem||"",period:item.period,dose,unit,total:+total.toFixed(1),tUnit,pkgCnt,pkg:item.pkg,tank,note});
+    const pN=+(dose*(item.n||0)/100).toFixed(2);
+    const pP=+(dose*(item.p||0)/100).toFixed(2);
+    const pK=+(dose*(item.k||0)/100).toFixed(2);
+    sumN+=pN;sumP+=pP;sumK+=pK;
+    const npkUnit=m?(unit.startsWith("ml")?"ml":"g")+"/ağaç":(unit.startsWith("L")?"L":"kg")+"/da";
+    const safTxt=(pN||pP||pK)?` [Sağlanan saf besin: ${pN} N · ${pP} P₂O₅ · ${pK} K₂O ${npkUnit}]`:"";
+    recs.push({name:item.name,icerik:item.icerik||"",yontem:item.yontem||"",period:item.period,dose,unit,total:+total.toFixed(1),tUnit,pkgCnt,pkg:item.pkg,tank,note:note+safTxt});
   };
 
-  // 1. Toprak Düzenleyici
-  if(lowPh||s.bunye==="Killi"){
-    pushRec("PHYSIOMAX_975",lowPh?1.1:0.85,lowPh?`pH (${s.ph}) düşük olduğu için kök bölgesinde pH dengeleme ve yüksek kalsiyum desteği amacıyla eklendi.`:"Ağır killi toprak yapısını gevşetmek ve kök havalanmasını artırmak için önerildi.");
+  // 1. Toprak Düzenleyici (TIMACTIVE INRIZZA+)
+  if(lowOm||highLime||s.bunye==="Killi"||lowPh){
+    pushRec("TIMACTIVE_INRIZZA",lowOm?1.15:0.9,lowOm?`Organik madde (%${s.om}) düşük olduğu için %20 OM + %15 hümik/fulvik asit ve %25 SO₃ desteğiyle eklendi.`:"Toprak yapısını iyileştirmek, CaO/SO₃ dengesini ve kök havalanmasını güçlendirmek için eklendi.");
   }
 
-  // 2. Taban Gübresi
-  let tMul=c.bf;if(lowP)tMul*=1.12;else if(s.p!==null&&s.p>9)tMul*=0.85;
-  if((highLime||highPh)&&c.t==="tarla"){
-    pushRec(lowP?"DF_38":"DF_40",tMul,"Yüksek kireç/pH koşulunda fosfor kilitlenmesini önleyen MPPA DUO teknolojili taban gübresi seçildi.");
-  }else if(highN&&(lowP||lowK)){
-    pushRec("EF_TOP_35",tMul,"Toprakta azot yüksek olup fosfor/potasyum desteği gerektiği için azotsuz (0-10-20) TOP-PHOS taban gübresi seçildi.");
-  }else if(lowK&&(m||c.t==="sebze"||f.urun==="sekerpancari")){
-    pushRec(highLime?"EF_TOP_51":"EF_TOP_34",tMul,highLime?"Yüksek kireç ve düşük potasyum koşulunda kükürt ve magnezyum destekli Eurofertil TOP 51 NPK seçildi.":"Potasyum ihtiyacı yüksek ürün ve analiz sonucu doğrultusunda Eurofertil TOP 34 seçildi.");
-  }else if(m||c.t==="sebze"){
-    pushRec("EF_TOP_49",tMul,"Meyve/sebze grubunda dengeli azot-fosfor ve yüksek potasyum-magnezyum taban beslemesi için Eurofertil TOP 49 seçildi.");
-  }else{
-    pushRec("EF_TOP_45",tMul,"Ekim öncesi dengeli NPK + bor ve çinko başlangıcı için TOP-PHOS teknolojili Eurofertil TOP 45 seçildi.");
+  // 2. Taban Gübresi — 6 MPPA DUO ürününün gerçek NPK + Zn + CaO + SO₃ değerlerine göre dinamik puanlama
+  const tabanList=byKat("taban");
+  if(tabanList.length){
+    const bestTaban=pickBest(tabanList,x=>{
+      let sc=(x.n*needN*0.9)+(x.p*needP*1.25)+(x.k*needK*1.35);
+      if(highK&&x.k>0)sc-=x.k*1.1;
+      if(highN&&x.n>=18)sc-=x.n*0.8;
+      if(lowK&&x.k===0)sc-=18;
+      if(lowZn&&x.zn>0)sc+=x.zn*22;
+      if(needS>1&&x.so3>0)sc+=x.so3*0.7;
+      if(lowPh&&x.cao>0)sc+=x.cao*0.9;
+      if(["bugday","arpa"].includes(f.urun)&&!lowK&&x.k===0)sc+=10;
+      return sc;
+    });
+    let tMul=c.bf;if(lowP||lowK)tMul*=1.1;else if(highP&&highK)tMul*=0.85;
+    pushRec(bestTaban,tMul,`Toprak N-P-K analizi ve ${c.n} ihtiyacına göre ${bestTaban.n}-${bestTaban.p}-${bestTaban.k} formülasyonu en yüksek uyumu verdiği için taban gübresi olarak seçildi.`);
   }
 
-  // 3. Mikrogranül Başlangıç
+  // 3. Mikro Granül Başlangıç (Greenstart 16-40-0 + 2 Zn)
   if(c.row&&(lowP||lowZn||s.p===null)){
-    pushRec("PHYSIOSTART",1,"Sıraya ekilen üründe erken köklenme, soğuk toprak stresi ve hızlı başlangıç için tohum bandına mikrogranül önerildi.");
+    pushRec("GREENSTART",1,"Sıraya ekilen üründe %40 fosfor (%36 suda çözünür) ve %2 çinko içeriğiyle homojen çıkış ve erken köklenme için tohum bandına önerildi.");
   }
 
-  // 4. Köklenme & Toprak Biyostimülantı (Fertiactyl)
-  const kMul=(lowOm||saline||highPh)?1.15:1;
-  if(lowFe||(highPh&&highLime)){
-    pushRec("FA_TRIUM",kMul,"Yüksek pH/kireç veya demir eksikliğine bağlı kloroz riskine karşı demir içerikli Fertiactyl Trium seçildi.");
-  }else if(c.t==="sebze"||(m&&f.yas<=0.5)){
-    pushRec("FA_STARTER",kMul,"Fide/genç fidan döneminde güçlü kılcal kök oluşumu için Fertiactyl Starter seçildi.");
-  }else{
-    pushRec("FA_GZ",kMul,lowOm?"Düşük organik madde koşulunda kök bölgesini aktive etmek için Fertiactyl GZ seçildi.":"Erken kök gelişimi ve çıkış sonrası stres toleransı için Fertiactyl GZ eklendi.");
+  // 4. Azotlu Üst Gübre — 4 Timazot ürününün gerçek N-P-K-SO₃ değerlerine ve sulamaya göre puanlama
+  const azotList=byKat("azot").filter(x=>isDrip?true:x.c!=="TIMAZOT_DRIP_30");
+  if(azotList.length&&(!isDrip||c.t==="tarla")){
+    const bestAzot=pickBest(azotList,x=>{
+      let sc=(x.n*needN*1.1)+(x.p*needP*0.6)+(x.k*needK*1.1)+(x.so3*needS*0.25);
+      if(isDrip&&x.c==="TIMAZOT_DRIP_30")sc+=25;
+      if(highN&&x.n>=30)sc-=15;
+      if(lowK&&x.k>0)sc+=12;
+      return sc;
+    });
+    let nMul=c.nf;if(lowN)nMul*=1.12;else if(highN)nMul*=0.78;
+    pushRec(bestAzot,nMul,`${bestAzot.n}-${bestAzot.p}-${bestAzot.k} (+${bestAzot.so3} SO₃) içeriği, toprak azot/kükürt/potasyum dengesi ve ${f.sulama} tipine göre üst gübre olarak seçildi.`);
   }
 
-  // 5. Üst Azotlu Gübre (Sulfamo)
-  if(!isDrip||c.t==="tarla"){
-    let nMul=c.nf;if(lowN)nMul*=1.12;else if(highN)nMul*=0.82;
-    if(lowN||f.urun==="misir"){
-      pushRec("SULFAMO_30",nMul,"Yüksek azot talebi / düşük toprak azotu nedeniyle N-PRO teknolojili Sulfamo 30 seçildi.");
-    }else if(highPh||highLime){
-      pushRec("SULFAMO_25",nMul,"Alkali/kireçli topraklarda üst gübreleme ve besin çözünürlüğü için MPPA DUO teknolojili Sulfamo 25 seçildi.");
-    }else{
-      pushRec("SULFAMO_23",nMul,"Azot + yüksek kükürt (30 SO₃) ve magnezyum sinerjisiyle verim/kalite için Sulfamo 23 N-PRO seçildi.");
-    }
-  }
-
-  // 6. Damla Sulama Programı (KSC — Yalnızca Damla Sulama seçildiyse)
+  // 5. Damlama Gübreleri (Yalnızca Damla Sulama seçildiyse — gerçek KSC + Fertiactyl + pHysioH + Adur)
   if(isDrip){
-    pushRec("KSC_1",lowP?1.15:1,"Damla sulama sisteminde köklenme ve çiçeklenme öncesi fosfor desteği için KSC I (Mor) eklendi.");
-    if(!highN)pushRec("KSC_2",c.nf,"Vejetatif gelişim döneminde dengeli azot beslemesi için KSC II (Sarı) eklendi.");
-    pushRec("KSC_3",c.kf*(lowK?1.15:1),"Dane/meyve/yumru irileşme döneminde yüksek potasyum beslemesi için KSC III (Yeşil) eklendi.");
-    if(m||c.t==="sebze"||f.urun==="sekerpancari"||lowK)pushRec("KSC_5",c.kf,"Olgunlaşma, renk, brix ve pazar kalitesi için KSC V (Mavi) eklendi.");
-    if(m||f.urun==="domates"||lowPh)pushRec("KSC_7",1,"Meyve sertliği, raf ömrü ve kalsiyum dengesi için KSC VII (Kalsiyum) eklendi.");
+    if(highPh||highLime)pushRec("PHYSIOH",1,`Yüksek pH/kireç (${s.ph??"—"} / %${s.kirec??"—"}) nedeniyle kök bölgesinde pH tamponlama ve üre azotu (%15 N) için eklendi.`);
+    if(lowFe||(highPh&&highLime)){
+      pushRec("FA_GREEN_EXTREME",1,"Alkali/kireçli toprakta veya demir eksikliğinde %6 Fe (%4 Orto-Orto EDDHA) ile demir klorozuna karşı seçildi.");
+    }else{
+      pushRec("FA_GZ",lowOm?1.15:1,"Damla sulamada erken köklenme, organik stres toleransı ve 13-0-5 başlangıç desteği için eklendi.");
+    }
+    // KSC Başlangıç: KSC I (14-40-5) vs KSC VI (14-12-14)
+    const kscStart=pickBest([getC("KSC_1"),getC("KSC_6")].filter(Boolean),x=>x.p*needP*1.2+x.k*needK+x.so3*needS*0.2);
+    if(kscStart)pushRec(kscStart,lowP?1.1:1,`Köklenme/çiçeklenme öncesi ${kscStart.n}-${kscStart.p}-${kscStart.k} oranı analizdeki fosfor ve potasyum ihtiyacına göre seçildi.`);
+
+    // KSC Vejetatif: KSC II (23-5-5 + 35 SO₃)
+    if(!highN)pushRec("KSC_2",c.nf,"Vejetatif gelişim döneminde %23 N + %35 SO₃ ile hızlı yeşil aksam ve kükürt beslemesi için eklendi.");
+
+    // KSC Dolum/Olgunlaşma: KSC III (15-5-35) vs KSC IV Polka (0-32-40) vs KSC V (8-16-42)
+    const kscFill=pickBest([getC("KSC_3"),getC("KSC_4"),getC("KSC_5")].filter(Boolean),x=>{
+      let sc=x.k*needK*1.3+x.p*needP*0.7+x.n*(highN?-0.9:needN*0.5);
+      if(highN&&x.n===0)sc+=18;
+      return sc;
+    });
+    if(kscFill)pushRec(kscFill,c.kf*(lowK?1.12:1),`Dolum ve kalite döneminde ${kscFill.n}-${kscFill.p}-${kscFill.k} oranı toprak azot/fosfor/potasyum dengesine göre seçildi.`);
+
+    if(lowK&&(m||c.t==="sebze"||f.urun==="sekerpancari"))pushRec("FA_RECORD",1,"Düşük potasyum ve yüksek kalite beklentisi nedeniyle hasat öncesi saf 0-0-30 potasyum takviyesi eklendi.");
+    if(m||f.urun==="domates"||lowPh){
+      const caDrip=highN?getC("ADUR"):getC("KSC_7");
+      if(caDrip)pushRec(caDrip,1,highN?"Toprak azotu yüksek olduğu için azotsuz sıvı kalsiyum (%15 CaO) Adur seçildi.":"Meyve sertliği ve kalsiyum-potasyum dengesi için KSC VII Perla (15-0-9 + 20 CaO) seçildi.");
+    }
+    if(mis.length>=2)pushRec("KSC_MIX",1,"Birden fazla mikro element eksikliği nedeniyle damlamadan %15 MgO + %28 SO₃ + tam EDTA şelatlı mikro element desteği eklendi.");
   }
 
-  // 7. Yaprak & Biyostimülantlar (Fertileader & Maxifruit)
-  let leafAdded=0;
+  // 6. Yaprak Gübreleri (Seactiv, TIMAVIA, Maxifruit, SOLUVIA N/K, Fertiactyl STARTER)
+  let leafCnt=0;
+  if(!isDrip&&(lowOm||saline||c.t==="sebze")){
+    pushRec("FA_STARTER",1,"Katalogda yapraktan uygulanan Fertiactyl STARTER (13-5-8), damlama dışı koşullarda erken kök ve stres desteği için eklendi.");leafCnt++;
+  }
+  if(lowFe&&!isDrip){pushRec("SEACTIV_ALTIS",1,"Demir eksikliğinde DTPA şelatlı %5 Fe + %1 Mn içerikli Seactiv ALTIS seçildi.");leafCnt++;}
+  if(lowCu){pushRec("SEACTIV_RAME",1,"Analizde bakır (Cu) düşük çıktığı için %11,9 Cu içerikli Seactiv RAME eklendi.");leafCnt++;}
   if(lowZn&&lowB){
-    pushRec("FL_LEOS",1.1,"Analizde hem çinko (Zn) hem bor (B) düşük çıktığı için yapraktan Fertileader Leos seçildi.");leafAdded++;
+    pushRec("SEACTIV_LEOS",1,"Hem bor (B) hem çinko (Zn) eksikliğinde %1,7 B + %2,6 Zn (EDTA) içerikli Seactiv LEOS seçildi.");leafCnt++;
   }else{
-    if(lowZn||(lowP&&["misir","bugday","arpa"].includes(f.urun))){
-      pushRec("FL_AXIS",1.1,"Fosfor/çinko eksikliği ve erken dönem soğuk stresine karşı yapraktan Fertileader Axis seçildi.");leafAdded++;
-    }
+    if(lowZn&&lowMn){pushRec("SEACTIV_AXIS",1,"Çinko + mangan eksikliğinde 3-18-0 + 5,7 Zn + 2,5 Mn içerikli Seactiv AXIS seçildi.");leafCnt++;}
+    else if(lowMn){pushRec("TIMAVIA",1,"Mangan eksikliği ve fosfor desteği için 3-15-0 + 2,8 Mn + 1 Zn içerikli TIMAVIA seçildi.");leafCnt++;}
+    else if(lowZn||(lowP&&["misir","bugday","arpa"].includes(f.urun))){pushRec("SEACTIV_ORIS",1,"Fosfor ve çinko başlangıcı için 3-15-0 + 4,8 Zn içerikli Seactiv ORIS seçildi.");leafCnt++;}
     if(lowB||["aycicegi","sekerpancari","zeytin","findik","elma","erik","ceviz","trabzonhurmasi"].includes(f.urun)){
-      pushRec("FL_GOLD",1,"Çiçeklenme öncesi döl tutumu ve bor-molibden desteği için Fertileader Gold seçildi.");leafAdded++;
+      pushRec("SEACTIV_ALPHA",1,"Çiçeklenme öncesi döl tutumu ve bor desteği için 5-13-0 + 2 B içerikli Seactiv ALPHA seçildi.");leafCnt++;
     }
   }
-  if(mis.length>=2||saline||leafAdded===0){
-    pushRec("FL_VITAL",1,mis.length>=2?"Birden fazla mikro element eksikliğinde komple takviye için Fertileader Vital seçildi.":"Vejetatif dönemde stres toleransı ve mikro element desteği için Fertileader Vital eklendi.");
-  }
+  if(!isDrip&&lowN){pushRec("SOLUVIA_N",1,"Damlama dışı koşullarda düşük azot ve yüksek kükürt/magnezyum desteği için 21-7-7 toz yaprak gübresi SOLUVIA N eklendi.");leafCnt++;}
+  if(!isDrip&&(lowK||f.urun==="patates"||f.urun==="sekerpancari")){pushRec("SOLUVIA_K",1,"Damlama dışı koşullarda dolum ve potasyum takviyesi için 8-11-39 toz yaprak gübresi SOLUVIA K eklendi.");leafCnt++;}
   if(m||f.urun==="domates"){
-    pushRec("MAXIFRUIT",1,"Meyve tutumu, homojen kalibre ve verim artışı için Maxifruit eklendi.");
-    pushRec("FL_ELITE",1,"Meyve sertliği, çatlamaya karşı dayanım ve kalsiyum-potasyum desteği için Fertileader Elite eklendi.");
-  }else if((f.urun==="patates"||f.urun==="sekerpancari"||lowK)&&!isDrip){
-    pushRec("FL_MAGNUM",1,"Damla sulama dışındaki koşullarda olgunlaşma, potasyum ve magnezyum desteği için Fertileader Magnum eklendi.");
+    pushRec("MAXIFRUIT",1,"Meyve tutumu ve kalibre artışı için 3-7-7 + Mn + Zn içerikli Maxifruit eklendi.");
+    const caLeaf=highN?getC("SEACTIV_KHALIX"):getC("SEACTIV_ELITE");
+    if(caLeaf)pushRec(caLeaf,1,highN?"Azot yüksek olduğu için azotsuz %12 CaO içerikli Seactiv KHALIX seçildi.":"Meyve sertliği ve kalsiyum-potasyum-bor desteği için Seactiv ELITE (9-0-6 + 12 CaO) seçildi.");
+    leafCnt++;
   }
+  if(leafCnt===0||mis.length>=2){
+    pushRec("SEACTIV_954",1,"Vejetatif dönemde stres toleransı ve 9-5-4 + tam EDTA şelatlı mikro element desteği için Seactiv 954 eklendi.");
+  }
+
+  const totUnit=m?"g/ağaç":"kg/da";
+  addA(`Reçetenin toplam sağladığı saf besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit} (Kasım 2026 katalog NPK değerlerine göre).`,"ok");
 
   LAST={f,s,c,alerts,recs,date:new Date().toLocaleDateString("tr-TR")};
   $("kpis").innerHTML=[
@@ -529,9 +572,9 @@ function generateReport(){
   $("alerts").innerHTML=alerts.map(a=>`<div class="al ${a.cls}">${esc(a.t)}</div>`).join("");
   $("prog").innerHTML=recs.map(r=>`<div class="pc"><div class="ph"><div><div class="pn">${esc(r.name)}</div><div class="pf">${r.icerik?esc(r.icerik)+" · ":""}Uygulama dönemi: ${esc(r.period)}</div></div><span class="pp">${r.dose} ${esc(r.unit)}</span></div><div class="pm"><div><span>Önerilen Doz</span><strong>${r.dose} ${esc(r.unit)}</strong></div><div><span>Toplam İhtiyaç</span><strong>${r.total} ${esc(r.tUnit)}</strong></div><div><span>Tahmini Ambalaj</span><strong>${r.pkgCnt} × ${r.pkg} ${esc(r.tUnit)}</strong></div>${r.tank?`<div><span>Depo Hesabı</span><strong>${esc(r.tank)}</strong></div>`:""}</div><p class="hint" style="margin:0;color:#33423a">${esc(r.note)}</p></div>`).join("");
 
-  const waLines=[`*Toprak Analizi & Gübreleme Programı* (${LAST.date})`,`Çiftçi: ${f.ciftci}`,`Ürün: ${c.n}`,`Bölge: ${f.il}/${f.ilce}${f.bolge?" · "+f.bolge:""}`,`Alan: ${f.dekar} da${m?" ("+f.agac+" ağaç)":""} | Sulama: ${f.sulama}`,"","*Program:*"];
+  const waLines=[`*Toprak Analizi & Gübreleme Programı* (${LAST.date})`,`Çiftçi: ${f.ciftci}`,`Ürün: ${c.n}`,`Bölge: ${f.il}/${f.ilce}${f.bolge?" · "+f.bolge:""}`,`Alan: ${f.dekar} da${m?" ("+f.agac+" ağaç)":""} | Sulama: ${f.sulama}`,`Toplam Saf Besin: ${sumN.toFixed(2)} N · ${sumP.toFixed(2)} P₂O₅ · ${sumK.toFixed(2)} K₂O ${totUnit}`,"","*Program:*"];
   recs.forEach((r,i)=>waLines.push(`${i+1}. ${r.name}${r.yontem?" ["+r.yontem+"]":""} — ${r.dose} ${r.unit} | Toplam: ${r.total} ${r.tUnit} (~${r.pkgCnt}x${r.pkg}${r.tUnit})${r.tank?" | "+r.tank:""}`));
-  waLines.push("","_Not: Referans karar destek çıktısıdır; nihai dozaj resmî etiket ve yetkili mühendisçe teyit edilir._");
+  waLines.push("","_Not: Kasım 2026 katalog NPK değerlerine dayalı karar destek çıktısıdır; nihai dozaj resmî etiket ve yetkili mühendisçe teyit edilir._");
   $("wa").value=waLines.join("\n");
   goStep(3);
 }
@@ -567,12 +610,12 @@ function openCatalog(){
 }
 function saveCat(){
   CAT.forEach((x,i)=>{x.name=$("cn_"+i).value.trim()||x.name;x.period=$("cp_"+i).value.trim()||x.period;x.td=+$("ct_"+i).value||x.td;x.ad=+$("ca_"+i).value||x.ad;x.pkg=+$("ck_"+i).value||x.pkg});
-  try{localStorage.setItem("timac_cat_v3",JSON.stringify(CAT))}catch(e){}
+  try{localStorage.setItem("timac_cat_v4",JSON.stringify(CAT))}catch(e){}
   cls("catModal");toast("Katalog güncellendi");if(LAST)generateReport();
 }
-function rstCat(){CAT=DEF_CAT.map(x=>({...x}));try{localStorage.removeItem("timac_cat_v3")}catch(e){}openCatalog();toast("Varsayılana dönüldü")}
-function expCat(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(CAT,null,2)],{type:"application/json"}));a.download="timac-katalog.json";a.click()}
-function impCat(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d)&&d.length){CAT=d;try{localStorage.setItem("timac_cat_v3",JSON.stringify(CAT))}catch(x){}openCatalog();toast("JSON yüklendi")}}catch(err){toast("Geçersiz JSON dosyası")}};r.readAsText(f)}
+function rstCat(){CAT=DEF_CAT.map(x=>({...x}));try{localStorage.removeItem("timac_cat_v4")}catch(e){}openCatalog();toast("Varsayılan 39 ürüne dönüldü")}
+function expCat(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(CAT,null,2)],{type:"application/json"}));a.download="timac-katalog-2026.json";a.click()}
+function impCat(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d)&&d.length){CAT=d;try{localStorage.setItem("timac_cat_v4",JSON.stringify(CAT))}catch(x){}openCatalog();toast("JSON yüklendi")}}catch(err){toast("Geçersiz JSON dosyası")}};r.readAsText(f)}
 function cls(id){$(id).classList.add("hid")}
 function resetAll(){["fCiftci","fUrun","fBolge","fAlan","fSulama","fAgac","fIlMan","fIlceMan"].forEach(id=>$(id).value="");if(Object.keys(PROV).length){$("fIl").value="";onProvChange()}onCropChange();clearSoil();LAST=null;goStep(1)}
 
